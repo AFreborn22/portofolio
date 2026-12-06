@@ -2,14 +2,14 @@
 import projects from '../data/projects.json';
 const year = (tab: string) => (tab.match(/20\d\d/) || [''])[0];
 ---
-<section id="work" class="section" data-reveal>
+<section id="work" class="section">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-rv>
       <h2>Portfolio</h2>
       <p>{projects.length} project files, thrown on the desk. Flip through them with the arrows, the dots or your arrow keys.</p>
     </div>
 
-    <div class="deck" data-deck tabindex="0" aria-roledescription="carousel" aria-label="Projects">
+    <div class="deck" data-rv data-deck tabindex="0" aria-roledescription="carousel" aria-label="Projects">
       {projects.map((p, i) => (
         <article class="file" data-i={i} style={`--tint:${p.tint}`} aria-label={`${p.title}, ${i + 1} of ${projects.length}`}>
           <div class="tab"><span class="full">{p.tab}</span><span class="short">{year(p.tab)}</span></div>
@@ -31,7 +31,7 @@ const year = (tab: string) => (tab.match(/20\d\d/) || [''])[0];
       ))}
     </div>
 
-    <div class="controls">
+    <div class="controls" data-rv>
       <button class="arrow" type="button" data-prev aria-label="Previous project"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
       <div class="dots">
         {projects.map((p, i) => <button type="button" class="dotbtn" data-go={i} aria-label={`Show ${p.title}`}></button>)}
@@ -47,7 +47,7 @@ const year = (tab: string) => (tab.match(/20\d\d/) || [''])[0];
   .deck { position: relative; max-width: 880px; height: 540px; margin: 0 auto; outline-offset: 12px; }
   .file { position: absolute; left: 0; right: 0; bottom: 0; transform: var(--tf); z-index: var(--z); opacity: var(--op, 1); transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s; }
   .tab { display: inline-block; margin-left: min(var(--tabx, 2%), calc(100% - 260px)); padding: 10px 20px 8px; border-radius: 12px 12px 0 0; font-weight: 700; font-size: 14px; }
-  .tab, .body { background: linear-gradient(135deg, rgba(var(--tint), 0.3), rgba(11, 23, 36, 0.82)); border: 1px solid rgba(var(--tint), 0.55); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28); backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%); }
+  .tab, .body { background: linear-gradient(135deg, rgba(var(--tint), 0.3), rgba(11, 23, 36, 0.82)); border: 1px solid rgba(var(--tint), 0.55); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28); backdrop-filter: blur(22px) saturate(150%); }
   .tab { border-bottom: 0; }
   .short { display: none; }
   .file:not(.is-front) .full { display: none; }

@@ -22,19 +22,47 @@ if (!reduce) {
   });
 }
 
-/* Sections fade, rise and sharpen as they come in, and do the reverse as they leave at the top.
-   It follows position, not direction, so scrolling back up plays it backwards. */
-if (!reduce) {
-  gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
-    const last = el.hasAttribute('data-reveal-last');
-    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top bottom', end: last ? 'top 60%' : 'bottom top', scrub: 0.4 } });
-    tl.fromTo(el, { autoAlpha: 0, y: 90, scale: 0.94, filter: 'blur(8px)' }, { autoAlpha: 1, y: 0, scale: 1, filter: 'blur(0px)', ease: 'power2.out', duration: last ? 1 : 0.25 });
-    if (!last) {
-      tl.to(el, { duration: 0.5 })
-        .to(el, { autoAlpha: 0, y: -80, scale: 0.92, filter: 'blur(8px)', ease: 'power2.in', duration: 0.25 });
+/* Reveal, same rule as the design: every block fades, rises and sharpens as it comes in at the bottom,
+   and fades, lifts and blurs as it leaves at the top. It follows position, not direction, so scrolling
+   up plays it backwards. A block that fits on screen, or sits at the very end of the page, stays sharp.
+   Styles are cleared at rest so the glass inside keeps its backdrop blur. */
+const blocks = [...document.querySelectorAll<HTMLElement>('[data-rv]')].map((el) => ({ el, top: 0, h: 0, on: true }));
+function measure() {
+  blocks.forEach((b) => { b.el.style.transform = ''; b.el.style.filter = ''; });
+  blocks.forEach((b) => { const r = b.el.getBoundingClientRect(); b.top = r.top + window.scrollY; b.h = r.height; });
+}
+function reveal() {
+  const vh = window.innerHeight, y = window.scrollY, max = document.documentElement.scrollHeight - vh, zone = vh * 0.35;
+  for (const b of blocks) {
+    const top = b.top - y, bottom = top + b.h;
+    const enter = Math.min(1, Math.max(0, (vh - top) / zone));
+    const exit = Math.min(1, Math.max(0, bottom / zone));
+    const full = top >= -1 && bottom <= vh + 1, atEnd = max > 0 && y >= max - 2 && bottom <= vh + 40;
+    const v = full || atEnd ? 1 : Math.min(enter, exit);
+    const ease = 1 - (1 - v) ** 2, off = 1 - ease;
+    const s = b.el.style;
+    if (off < 0.01) {
+      if (!b.on) { s.opacity = ''; s.transform = ''; s.filter = ''; s.visibility = ''; b.on = true; }
+      continue;
     }
-    tl.eventCallback('onUpdate', () => { if (tl.progress() > 0.24 && tl.progress() < 0.76) el.style.filter = 'none'; });
-  });
+    b.on = false;
+    s.opacity = ease.toFixed(3);
+    s.visibility = ease < 0.01 ? 'hidden' : '';
+    s.transform = exit < enter
+      ? `translateY(${(-off * 80).toFixed(1)}px) scale(${(1 - off * 0.08).toFixed(3)})`
+      : `translateY(${(off * 90).toFixed(1)}px) scale(${(0.94 + ease * 0.06).toFixed(3)})`;
+    s.filter = `blur(${(off * 8).toFixed(1)}px)`;
+  }
+}
+if (!reduce && blocks.length) {
+  let queued = false;
+  const tick = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; reveal(); }); };
+  const remeasure = () => { measure(); reveal(); };
+  remeasure();
+  window.addEventListener('scroll', tick, { passive: true });
+  window.addEventListener('resize', remeasure);
+  window.addEventListener('load', remeasure);
+  new ResizeObserver(remeasure).observe(document.body);
 }
 
 /* Meteor: a bright head that slides down the centre line with your scroll. */

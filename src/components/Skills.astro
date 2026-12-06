@@ -2,14 +2,14 @@
 import skills from '../data/skills.json';
 import stack from '../data/stack.json';
 ---
-<section id="skills" class="section" data-reveal>
+<section id="skills" class="section">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-rv>
       <h2>Skills</h2>
       <p>Tools I have used in shipped projects. Slide the cards, or scan the full stack below.</p>
     </div>
 
-    <div class="slider">
+    <div class="slider" data-rv>
       <button class="arrow" type="button" data-skill-prev aria-label="Previous skills"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
       <div class="cards" data-skill-track tabindex="0" aria-label="Skill groups">
         {skills.map((s) => (
@@ -23,7 +23,7 @@ import stack from '../data/stack.json';
       <button class="arrow" type="button" data-skill-next aria-label="Next skills"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
     </div>
 
-    <div class="led" role="region" aria-label="Tech stack">
+    <div class="led" data-rv role="region" aria-label="Tech stack">
       <ul class="sr-only">{stack.map((t) => <li>{t.name}</li>)}</ul>
       <div class="mask" aria-hidden="true">
         <div class="track">
@@ -51,7 +51,7 @@ import stack from '../data/stack.json';
   .led:hover .track { animation-play-state: paused; }
   @keyframes run { from { transform: translateX(-50%); } to { transform: translateX(0); } }
   .logo { flex: none; width: 48px; height: 48px; background: #cffbfc; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; filter: drop-shadow(0 0 8px rgba(39, 230, 236, 0.9)); }
-  .edge { position: absolute; top: 0; bottom: 0; width: 16%; pointer-events: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .edge { position: absolute; top: 0; bottom: 0; width: 16%; pointer-events: none; backdrop-filter: blur(6px); }
   .edge.left { left: 0; -webkit-mask-image: linear-gradient(to right, #000, transparent); mask-image: linear-gradient(to right, #000, transparent); }
   .edge.right { right: 0; -webkit-mask-image: linear-gradient(to left, #000, transparent); mask-image: linear-gradient(to left, #000, transparent); }
 

@@ -2,9 +2,9 @@
 import site from '../data/site.json';
 import timeline from '../data/timeline.json';
 ---
-<section id="about" class="section" data-reveal>
+<section id="about" class="section">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-rv>
       <h2>About me</h2>
       <p>{site.about}</p>
     </div>
@@ -13,7 +13,7 @@ import timeline from '../data/timeline.json';
     <div class="tl-line" aria-hidden="true"></div>
     <ol>
       {timeline.map((t, i) => (
-        <li class:list={['row', i % 2 === 0 ? 'right' : 'left']}>
+        <li data-rv class:list={['row', i % 2 === 0 ? 'right' : 'left']}>
           <span class="dot" aria-hidden="true"></span>
           <div class="item glass lift">
             <p class="when">{t.when}</p>
