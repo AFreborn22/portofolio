@@ -32,7 +32,7 @@ import site from '../data/site.json';
           </div>
         </div>
         <div class="photo glass">
-          <img src="/img/photo.png" alt={`Portrait of ${site.name}`} width="626" height="812" />
+          <img src="/img/photo-holo.webp" alt={`Portrait of ${site.name}`} width="1252" height="1624" />
         </div>
       </div>
     </div>
@@ -80,7 +80,7 @@ import site from '../data/site.json';
   @media (max-width: 1024px) {
     .phases { padding: 72px 20px 96px 48px; }
     .phase-card { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 14px; max-width: 600px; }
-    .photo { order: -1; flex: none; width: auto; height: clamp(110px, 26svh, 320px); aspect-ratio: 4 / 5; margin: 0; }
+    .photo { order: -1; flex: none; width: 100%; height: clamp(110px, 26svh, 320px); margin: 0; }
     .card { flex: none; width: 100%; }
   }
   @media (max-width: 760px) {
@@ -94,7 +94,8 @@ import site from '../data/site.json';
     .focus { min-width: 0; margin-bottom: 12px; padding: 6px 12px; font-size: 14px; }
     .intro-text { margin-bottom: 16px; font-size: 15px; line-height: 1.5; }
     .actions { gap: 10px; }
-    .actions .btn { min-height: 44px; padding: 0 18px; }
+    .actions { flex-wrap: nowrap; }
+    .actions .btn { flex: 1 1 auto; min-height: 44px; padding: 0 12px; white-space: nowrap; }
   }
   @media (max-width: 760px) and (max-height: 680px) {
     .photo { display: none; }
