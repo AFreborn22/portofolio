@@ -12,7 +12,7 @@ const year = (tab: string) => (tab.match(/20\d\d/) || [''])[0];
 
     <div class="deck" data-rv data-deck tabindex="0" aria-roledescription="carousel" aria-label="Projects">
       {projects.map((p, i) => (
-        <article class="file" data-i={i} style={`--tint:${p.tint}`} aria-label={`${p.title}, ${i + 1} of ${projects.length}`}>
+        <article class="file" data-i={i} aria-label={`${p.title}, ${i + 1} of ${projects.length}`}>
           <div class="tab"><span class="full">{p.tab}</span><span class="short">{year(p.tab)}</span></div>
           <div class="body">
             <div class="col">
@@ -54,12 +54,16 @@ const year = (tab: string) => (tab.match(/20\d\d/) || [''])[0];
   .file { position: absolute; left: 0; right: 0; bottom: 0; transform: var(--tf); z-index: var(--z); opacity: var(--op, 1); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s; }
   .file.is-dragging { transition: none; cursor: grabbing; }
   .file.is-front .body { cursor: grab; }
-  .tab { display: inline-block; margin-left: min(var(--tabx, 2%), calc(100% - 260px)); padding: 10px 20px 8px; border: 1px solid rgba(var(--tint), 0.55); border-bottom: 0; border-radius: 12px 12px 0 0; font-weight: 700; font-size: 14px; }
-  .tab, .body { background: linear-gradient(135deg, rgba(var(--tint), 0.22), rgba(13, 30, 45, 0.96)); }
-  .body { height: var(--body-h, 420px); border: 1px solid rgba(var(--tint), 0.55); border-radius: 16px; padding: 32px 36px; display: flex; flex-wrap: wrap; gap: 32px; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2); }
-  /* Only the front file is glass: blurring six stacked layers is what slows phones down. */
-  .file.is-front .tab, .file.is-front .body { background: linear-gradient(135deg, rgba(var(--tint), 0.3), rgba(11, 23, 36, 0.82)); backdrop-filter: blur(22px) saturate(150%); }
-  .file.is-front .body { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 26px 50px rgba(3, 10, 18, 0.5), 0 0 40px rgba(39, 230, 236, 0.16); }
+  /* Same material as every other panel: one cyan accent, 12px corners, a glowing edge. */
+  .tab { display: inline-flex; align-items: center; gap: 8px; margin-left: min(var(--tabx, 2%), calc(100% - 260px)); padding: 7px 14px 6px; border: 1px solid rgba(39, 230, 236, 0.22); border-bottom: 0; border-radius: 4px 4px 0 0; background: rgba(11, 23, 36, 0.55); color: var(--muted); font-weight: 600; font-size: 13px; letter-spacing: 0.02em; }
+  .body { position: relative; height: var(--body-h, 420px); border: 1px solid rgba(39, 230, 236, 0.22); border-radius: var(--r); padding: 32px 36px; display: flex; flex-wrap: wrap; gap: 32px; overflow: hidden; background: rgba(11, 23, 36, 0.35); }
+  /* Files behind the front one are thin wireframe layers, so the stack reads as data, not paper. */
+  .file.is-front .tab { border-color: rgba(39, 230, 236, 0.6); background: rgba(39, 230, 236, 0.12); color: var(--ink); }
+  .file.is-front .tab::before { content: ''; width: 6px; height: 6px; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+  .file.is-front .body { border-color: rgba(234, 247, 249, 0.1); background: linear-gradient(135deg, rgba(234, 247, 249, 0.11), rgba(26, 51, 74, 0.5)); backdrop-filter: blur(18px) saturate(140%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 26px 50px rgba(3, 10, 18, 0.5); }
+  .file.is-front .body::before { content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none; background: linear-gradient(90deg, rgba(39, 230, 236, 0.05), rgba(39, 230, 236, 0.6) 50%, rgba(39, 230, 236, 0.05)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  /* Bracket on the active file, same motif as the section titles */
+  .file.is-front .body::after { content: ''; position: absolute; top: 10px; right: 10px; width: 16px; height: 16px; border-top: 2px solid var(--cyan); border-right: 2px solid var(--cyan); filter: drop-shadow(0 0 5px rgba(39, 230, 236, 0.7)); pointer-events: none; }
   .short { display: none; }
   .file:not(.is-front) .full { display: none; }
   .file:not(.is-front) .short { display: inline; }
@@ -126,7 +130,7 @@ const year = (tab: string) => (tab.match(/20\d\d/) || [''])[0];
         const [x, y, r] = MESS[pos % MESS.length];
         f.style.setProperty('--tf', `translate(${x * k}px, ${y * k}px) rotate(${r * k}deg)`);
         f.style.setProperty('--z', String(50 - pos));
-        f.style.setProperty('--op', pos === 0 ? '1' : small.matches && pos > 2 ? '0' : '0.92');
+        f.style.setProperty('--op', pos === 0 ? '1' : small.matches && pos > 2 ? '0' : String(1 - pos * 0.13));
         f.style.setProperty('--tabx', `${TABX[pos % TABX.length]}%`);
         f.classList.toggle('is-front', pos === 0);
         f.toggleAttribute('inert', pos !== 0);
