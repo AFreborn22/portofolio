@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import About from '../components/About.astro';
+import Projects from '../components/Projects.astro';
+import Skills from '../components/Skills.astro';
+import Contact from '../components/Contact.astro';
+import Dock from '../components/Dock.astro';
+import site from '../data/site.json';
+---
+<Base>
+  <div class="page">
+    <div class="backdrop" aria-hidden="true">
+      <div class="grid"></div>
+      <div class="glow" style="top:-220px;right:-160px;width:760px;height:620px;background:#18a3b7;opacity:.45;filter:blur(140px)"></div>
+      <div class="glow" style="top:120vh;left:-260px;width:700px;height:700px;background:#6f71a1;opacity:.4;filter:blur(150px)"></div>
+      <div class="glow" style="top:260vh;right:-200px;width:640px;height:640px;background:#1e536e;opacity:.7;filter:blur(130px)"></div>
+      <div class="glow" style="bottom:20%;left:-10%;width:120%;height:120px;border-radius:0;background:#27e6ec;opacity:.14;filter:blur(70px);transform:rotate(4deg)"></div>
+    </div>
+    <div class="spot" aria-hidden="true"></div>
+    <div class="meteor" aria-hidden="true">
+      <div class="rail"></div>
+      <div class="trail"></div>
+      <div class="headdot"></div>
+      <div class="fall" style="animation-delay:0s"></div>
+      <div class="fall" style="animation-delay:2.4s;height:110px"></div>
+      <div class="fall" style="animation-delay:4.7s;height:200px"></div>
+    </div>
+
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href="#top" aria-label={`${site.name}, back to top`}>
+          <svg width="28" height="31" viewBox="0 0 2338 2600" aria-hidden="true"><polygon fill="#5aa5cd" points="1318,0 2338,0 2161,397 1448,396"></polygon><polygon fill="#27e6ec" points="790,2 1211,0 1568,1112 1246,1361 1003,615 566,1980 2117,861 2232,1220 482,2490 0,2480"></polygon><polygon fill="#5aa5cd" points="1428,1885 1714,1673 2010,2595 1607,2598"></polygon></svg>
+          AKMAL FAUZAN
+        </a>
+        <a class="btn btn-line btn-sm" href={site.cv} download>Download CV</a>
+      </div>
+    </header>
+
+    <main>
+      <Hero />
+      <Services />
+      <About />
+      <Projects />
+      <Skills />
+      <Contact />
+    </main>
+    <Dock />
+  </div>
+</Base>
+
+<style>
+  .page { position: relative; }
+</style>
+
+<script>
+  import '../scripts/motion';
+</script>

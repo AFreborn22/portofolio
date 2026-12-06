@@ -1,0 +1,92 @@
+---
+import site from '../data/site.json';
+---
+<section id="top" class="intro" aria-label="Introduction">
+  <div class="stage">
+    <canvas class="webgl" aria-hidden="true"></canvas>
+    <div class="fallback" aria-hidden="true"></div>
+
+    <div class="rail" aria-hidden="true">
+      <div class="rail-line"><div class="rail-fill"></div></div>
+      <span class="rail-pct">0%</span>
+    </div>
+
+    <div class="phases">
+      <div class="phase is-on" data-phase="0">
+        <p class="l1">Let me introduce myself.</p>
+        <p class="l2">a tech enthusiast who builds</p>
+      </div>
+      <div class="phase" data-phase="1">
+        <p class="l1">Data, AI and the cloud,</p>
+        <p class="l2">turned into real projects</p>
+      </div>
+      <div class="phase phase-card" data-phase="2">
+        <div class="card glass">
+          <p class="hi">Hi there, I'm</p>
+          <h1>{site.name}</h1>
+          <p class="focus chip">Focused on <span class="role" data-roles={JSON.stringify(site.focus)}>{site.focus[0]}</span></p>
+          <p class="intro-text">{site.intro}</p>
+          <div class="actions">
+            <a class="btn btn-solid" href={`mailto:${site.email}`}>Email me</a>
+            <a class="btn btn-line" href={site.cv} download>Download CV</a>
+          </div>
+        </div>
+        <div class="photo glass">
+          <img src="/img/photo.png" alt={`Portrait of ${site.name}`} width="626" height="812" />
+        </div>
+      </div>
+    </div>
+
+    <div class="hint" aria-hidden="true">Scroll to explore<span><i></i></span></div>
+  </div>
+</section>
+
+<style>
+  .intro { position: relative; height: 320vh; }
+  .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .webgl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .fallback { position: absolute; inset: 0; display: none; background: radial-gradient(60% 50% at 50% 50%, rgba(39, 230, 236, 0.25), transparent 70%), radial-gradient(40% 40% at 80% 20%, rgba(111, 113, 161, 0.35), transparent 70%); }
+  :global(.no-webgl) .fallback { display: block; }
+
+  .rail { position: absolute; left: clamp(14px, 3vw, 40px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 3; }
+  .rail-line { position: relative; width: 2px; height: 180px; border-radius: 2px; background: rgba(234, 247, 249, 0.15); }
+  .rail-fill { position: absolute; left: 0; top: 0; width: 100%; height: 0; border-radius: 2px; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+  .rail-pct { font-size: 13px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .phases { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 clamp(48px, 7vw, 110px); z-index: 2; }
+  .phase { grid-area: 1 / 1; text-align: center; opacity: 0; transform: translateY(60px) scale(1.04); pointer-events: none; transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .phase.is-past { transform: translateY(-60px) scale(0.96); }
+  .phase.is-on { opacity: 1; transform: none; pointer-events: auto; }
+  .l1 { margin: 0; font-weight: 300; font-size: clamp(42px, 6.2vw, 88px); line-height: 1; letter-spacing: -0.03em; }
+  .l2 { margin: 6px 0 0; font-family: var(--serif); font-style: italic; font-size: clamp(46px, 6.8vw, 96px); line-height: 1; color: var(--accent-text); }
+
+  .phase-card { width: 100%; max-width: 1100px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px; text-align: left; }
+  .card { flex: 1 1 440px; border-radius: 20px; padding: clamp(24px, 4vw, 44px); }
+  .hi { margin: 0; font-family: var(--serif); font-style: italic; font-size: 30px; color: var(--accent-text); }
+  h1 { margin: 4px 0 18px; font-weight: 300; font-size: clamp(46px, 6vw, 80px); line-height: 1; letter-spacing: -0.03em; }
+  .focus { display: inline-block; margin: 0 0 22px; padding: 8px 14px; border-radius: 8px; font-weight: 700; min-width: 250px; }
+  .role { color: var(--cyan); transition: opacity 0.25s; }
+  .intro-text { margin: 0 0 30px; max-width: 46ch; font-size: 17px; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .photo { flex: 0 1 340px; height: min(440px, 52vh); margin: 0 auto; border-radius: 20px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
+  .photo img { height: 94%; width: auto; object-fit: contain; }
+
+  .hint { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); z-index: 2; transition: opacity 0.3s; }
+  .hint span { width: 1px; height: 40px; background: rgba(234, 247, 249, 0.2); }
+  .hint i { display: block; width: 1px; height: 100%; background: var(--cyan); transform-origin: top; animation: hint 1.8s ease-in-out infinite; }
+  @keyframes hint { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+
+  @media (max-width: 760px) {
+    .intro { height: 260vh; }
+    .phases { padding: 0 20px 0 44px; }
+    .phase-card { gap: 16px; }
+    .card { flex-basis: 100%; padding: 22px; }
+    .photo { display: none; }
+    .focus { min-width: 0; }
+  }
+</style>
+
+<script>
+  // Three.js is large: load it after the page is interactive.
+  import('../scripts/hero').then((m) => m.initHero());
+</script>

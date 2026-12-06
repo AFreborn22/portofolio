@@ -1,0 +1,8 @@
+[
+  { "code": "ML", "title": "Machine learning", "tools": ["Scikit-Learn", "TensorFlow", "PyTorch", "SMOTE"] },
+  { "code": "NLP", "title": "NLP and vision", "tools": ["BERT", "LDA", "Sastrawi", "MTCNN", "FaceNet"] },
+  { "code": "GenAI", "title": "Generative AI", "tools": ["LangChain", "Gemini", "RAG with Chroma", "Hugging Face"] },
+  { "code": "DB", "title": "Data and databases", "tools": ["SQL", "PostgreSQL", "MySQL", "Pandas", "GeoPandas"] },
+  { "code": "OPS", "title": "MLOps and backend", "tools": ["Docker", "GCP Cloud Run", "FastAPI", "Express", "CI/CD"] },
+  { "code": "M365", "title": "Enterprise systems", "tools": ["Entra ID", "Exchange Online", "SharePoint", "Power Platform"] }
+]

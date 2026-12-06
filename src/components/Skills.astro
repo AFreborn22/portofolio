@@ -1,0 +1,68 @@
+---
+import skills from '../data/skills.json';
+import stack from '../data/stack.json';
+---
+<section id="skills" class="section" data-reveal>
+  <div class="wrap">
+    <div class="head">
+      <h2>Skills</h2>
+      <p>Tools I have used in shipped projects. Slide the cards, or scan the full stack below.</p>
+    </div>
+
+    <div class="slider">
+      <button class="arrow" type="button" data-skill-prev aria-label="Previous skills"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+      <div class="cards" data-skill-track tabindex="0" aria-label="Skill groups">
+        {skills.map((s) => (
+          <article class="glass lift">
+            <span class="code chip">{s.code}</span>
+            <h3>{s.title}</h3>
+            <p>{s.tools.join(' | ')}</p>
+          </article>
+        ))}
+      </div>
+      <button class="arrow" type="button" data-skill-next aria-label="Next skills"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+    </div>
+
+    <div class="led" role="region" aria-label="Tech stack">
+      <ul class="sr-only">{stack.map((t) => <li>{t.name}</li>)}</ul>
+      <div class="mask" aria-hidden="true">
+        <div class="track">
+          {[...stack, ...stack].map((t) => <span class="logo" style={`--src:url(${t.icon})`} title={t.name}></span>)}
+        </div>
+      </div>
+      <div class="edge left" aria-hidden="true"></div>
+      <div class="edge right" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .slider { display: flex; align-items: center; gap: 16px; }
+  .cards { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 54px) / 4); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 8px 2px 14px; }
+  .cards::-webkit-scrollbar { display: none; }
+  .cards article { scroll-snap-align: start; border-radius: 14px; padding: 22px; }
+  .code { width: 48px; height: 44px; border-radius: 10px; display: grid; place-items: center; color: var(--cyan); font-weight: 800; font-size: 13px; }
+  h3 { margin: 16px 0 8px; font-weight: 600; font-size: 18px; }
+  .cards p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+  .led { position: relative; margin-top: 40px; border-radius: 16px; padding: 22px 0; overflow: hidden; background-color: rgba(11, 23, 36, 0.6); background-image: radial-gradient(rgba(39, 230, 236, 0.14) 1px, transparent 1.4px); background-size: 6px 6px; border: 1px solid rgba(39, 230, 236, 0.25); box-shadow: inset 0 0 30px rgba(3, 10, 18, 0.8); }
+  .mask { -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); }
+  .track { display: flex; align-items: center; gap: 56px; width: max-content; animation: run 40s linear infinite; }
+  .led:hover .track { animation-play-state: paused; }
+  @keyframes run { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  .logo { flex: none; width: 48px; height: 48px; background: #cffbfc; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; filter: drop-shadow(0 0 8px rgba(39, 230, 236, 0.9)); }
+  .edge { position: absolute; top: 0; bottom: 0; width: 16%; pointer-events: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .edge.left { left: 0; -webkit-mask-image: linear-gradient(to right, #000, transparent); mask-image: linear-gradient(to right, #000, transparent); }
+  .edge.right { right: 0; -webkit-mask-image: linear-gradient(to left, #000, transparent); mask-image: linear-gradient(to left, #000, transparent); }
+
+  @media (max-width: 980px) { .cards { grid-auto-columns: calc((100% - 18px) / 2); } }
+  @media (max-width: 560px) { .cards { grid-auto-columns: 85%; } .slider .arrow { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; padding: 0 16px; } }
+</style>
+
+<script>
+  const track = document.querySelector<HTMLElement>('[data-skill-track]');
+  const step = () => (track?.querySelector('article')?.getBoundingClientRect().width ?? 240) + 18;
+  document.querySelector('[data-skill-prev]')?.addEventListener('click', () => track?.scrollBy({ left: -step(), behavior: 'smooth' }));
+  document.querySelector('[data-skill-next]')?.addEventListener('click', () => track?.scrollBy({ left: step(), behavior: 'smooth' }));
+</script>

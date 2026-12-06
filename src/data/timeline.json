@@ -1,0 +1,8 @@
+[
+  { "when": "Jul 2021 – Feb 2025", "org": "Universitas Amikom Yogyakarta", "role": "Bachelor of Informatics, GPA 3.76", "text": "Thesis on spotting TikTok buzzers with machine learning. NLP research with LDA and BERT." },
+  { "when": "Aug – Dec 2023", "org": "RevoU Academy", "role": "Data Analytics and Software Engineering", "text": "Analysed Netflix viewing patterns and built dashboards for marketing decisions." },
+  { "when": "Feb – Mar 2024", "org": "ID/X Partners x Rakamin", "role": "Project-based intern, data scientist", "text": "Credit-risk model on 466K loans, AUC 0.85 and KS 0.54." },
+  { "when": "Mar – Jul 2024", "org": "Forum Asisten, Amikom", "role": "Lab assistant, Big Data and Predictive Analytics", "text": "Taught statistics, preprocessing and predictive modeling in Python." },
+  { "when": "Aug 2024 – Jan 2025", "org": "Bangkit Academy", "role": "Machine learning cohort", "text": "Built and deployed a travel recommender and a trip-cost model on Google Cloud." },
+  { "when": "Jul 2025 – now", "org": "Telkomsigma", "role": "Junior Microsoft Engineer", "text": "Run Microsoft 365 and Azure for Telkom, Bulog and Medco Energy under 24/7 SLAs." }
+]

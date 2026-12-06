@@ -1,0 +1,94 @@
+[
+  {
+    "name": "Python",
+    "icon": "/stack/python-plain.svg"
+  },
+  {
+    "name": "Pandas",
+    "icon": "/stack/pandas-plain.svg"
+  },
+  {
+    "name": "NumPy",
+    "icon": "/stack/numpy-plain.svg"
+  },
+  {
+    "name": "Scikit-Learn",
+    "icon": "/stack/scikitlearn-plain.svg"
+  },
+  {
+    "name": "TensorFlow",
+    "icon": "/stack/tensorflow-original.svg"
+  },
+  {
+    "name": "PyTorch",
+    "icon": "/stack/pytorch-original.svg"
+  },
+  {
+    "name": "OpenCV",
+    "icon": "/stack/opencv-plain.svg"
+  },
+  {
+    "name": "Hugging Face",
+    "icon": "/stack/huggingface-plain.svg"
+  },
+  {
+    "name": "Jupyter",
+    "icon": "/stack/jupyter-plain.svg"
+  },
+  {
+    "name": "FastAPI",
+    "icon": "/stack/fastapi-plain.svg"
+  },
+  {
+    "name": "Flask",
+    "icon": "/stack/flask-original.svg"
+  },
+  {
+    "name": "Node.js",
+    "icon": "/stack/nodejs-plain.svg"
+  },
+  {
+    "name": "Express",
+    "icon": "/stack/express-original.svg"
+  },
+  {
+    "name": "Prisma",
+    "icon": "/stack/prisma-original.svg"
+  },
+  {
+    "name": "Laravel",
+    "icon": "/stack/laravel-original.svg"
+  },
+  {
+    "name": "SQLAlchemy",
+    "icon": "/stack/sqlalchemy-plain.svg"
+  },
+  {
+    "name": "PostgreSQL",
+    "icon": "/stack/postgresql-plain.svg"
+  },
+  {
+    "name": "MySQL",
+    "icon": "/stack/mysql-original.svg"
+  },
+  {
+    "name": "Docker",
+    "icon": "/stack/docker-plain.svg"
+  },
+  {
+    "name": "Google Cloud",
+    "icon": "/stack/googlecloud-plain.svg"
+  },
+  {
+    "name": "Azure",
+    "icon": "/stack/azure-plain.svg"
+  },
+  {
+    "name": "Git",
+    "icon": "/stack/git-plain.svg"
+  },
+  {
+    "name": "GitHub",
+    "icon": "/stack/github-original.svg"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "name": "Akmal Fauzan",
+  "fullName": "Akmal Fauzan Restu Agung",
+  "email": "aafauzan52@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/akmalfauzan2",
+  "github": "https://github.com/AFreborn22",
+  "cv": "/cv-akmal-fauzan.pdf",
+  "location": "Yogyakarta, Indonesia",
+  "tagline": "Data, AI and cloud",
+  "focus": ["machine learning", "generative AI", "data analytics", "cloud systems"],
+  "intro": "Credit-risk scoring, Indonesian NLP, face recognition and an AI nutrition agent, built end to end and deployed on Google Cloud.",
+  "about": "I graduated with a Bachelor of Informatics from Universitas Amikom Yogyakarta, GPA 3.76. Since then I have worked across machine learning, data and enterprise cloud."
+}

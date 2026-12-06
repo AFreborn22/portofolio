@@ -1,0 +1,114 @@
+---
+const comments = [
+  { text: '"Mantap pak, lanjutkan dua periode!!"', tokens: ['mantap', 'lanjut', 'dua', 'periode'], label: 'Example label: looks coordinated' },
+  { text: '"Jalan depan rumah rusak sudah tiga bulan"', tokens: ['jalan', 'rumah', 'rusak', 'bulan'], label: 'Example label: genuine complaint' },
+  { text: '"Setuju banget, pilih nomor dua!!!"', tokens: ['setuju', 'pilih', 'nomor', 'dua'], label: 'Example label: looks coordinated' },
+];
+const bars = [
+  { k: 'AUC', v: '0.85', w: 85, m: 70 },
+  { k: 'KS', v: '0.54', w: 54, m: 30 },
+  { k: 'R²', v: '0.95', w: 95, m: 70 },
+];
+---
+<section id="services" class="section" data-reveal>
+  <div class="wrap">
+    <div class="head">
+      <h2>What I do</h2>
+      <p>Three kinds of work I take from data to something people can use. Try each one.</p>
+    </div>
+    <div class="grid">
+      <article class="svc glass lift">
+        <div class="demo" data-demo="bars">
+          {bars.map((b) => (
+            <div class="bar-row">
+              <span>{b.k}</span>
+              <div class="track"><div class="fill" style={`--w:${b.w}%`}></div><div class="mark" style={`left:${b.m}%`}></div></div>
+              <span class="val">{b.v}</span>
+            </div>
+          ))}
+          <span class="cap">Purple line: common threshold</span>
+          <button type="button" class="btn btn-line btn-sm">Run evaluation again</button>
+        </div>
+        <h3>Predictive models</h3>
+        <p>Classification and forecasting on messy business data, judged on the metric that matters: AUC, KS, R².</p>
+      </article>
+
+      <article class="svc glass lift">
+        <div class="demo" data-demo="tokens" data-comments={JSON.stringify(comments)}>
+          <span class="sample">{comments[0].text}</span>
+          <div class="tokens">{comments[0].tokens.map((t) => <span class="chip">{t}</span>)}</div>
+          <span class="cap accent">{comments[0].label}</span>
+          <button type="button" class="btn btn-line btn-sm">Try another comment</button>
+        </div>
+        <h3>Language, vision and GenAI</h3>
+        <p>Indonesian NLP with Sastrawi and BERT, face recognition with FaceNet, and LangChain agents grounded in your own documents.</p>
+      </article>
+
+      <article class="svc glass lift">
+        <div class="demo" data-demo="api">
+          <code>{'POST /chat\n{"message": "Healthy menu for the second trimester?"}'}</code>
+          <code class="resp" aria-live="polite"></code>
+          <button type="button" class="btn btn-line btn-sm">Send request</button>
+        </div>
+        <h3>Models in production</h3>
+        <p>APIs in FastAPI, Flask or Express, packed with Docker, backed by PostgreSQL and deployed to Cloud Run with CI/CD.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .svc { border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .svc h3 { margin: 6px 0 0; font-weight: 600; font-size: 21px; }
+  .svc > p { margin: 0; color: var(--muted); }
+  .demo { height: 200px; border-radius: 12px; padding: 16px; background: rgba(11, 23, 36, 0.5); border: 1px solid rgba(234, 247, 249, 0.12); display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+  .demo .btn { margin-top: auto; align-self: flex-start; }
+  .bar-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) 40px; gap: 10px; align-items: center; font-size: 13px; font-weight: 700; }
+  .track { position: relative; height: 10px; border-radius: 5px; background: rgba(234, 247, 249, 0.1); }
+  .fill { width: 0; height: 100%; border-radius: 5px; background: var(--cyan); transition: width 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .demo.is-run .fill { width: var(--w); }
+  .mark { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--violet); }
+  .val { text-align: right; }
+  .cap { font-size: 12px; color: var(--muted); }
+  .cap.accent { color: var(--accent-text); }
+  .sample { font-size: 14px; min-height: 44px; }
+  .tokens { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tokens span { padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; animation: pop 0.35s both; }
+  .tokens span:nth-child(2) { animation-delay: 0.08s; } .tokens span:nth-child(3) { animation-delay: 0.16s; } .tokens span:nth-child(4) { animation-delay: 0.24s; }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px); } }
+  code { display: block; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12.5px; line-height: 1.6; color: var(--accent-text); }
+  .resp { color: var(--ink); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-demo]').forEach((demo) => {
+    const btn = demo.querySelector('button');
+    const kind = demo.dataset.demo;
+    if (kind === 'bars') {
+      const run = () => { demo.classList.remove('is-run'); requestAnimationFrame(() => setTimeout(() => demo.classList.add('is-run'), 60)); };
+      new IntersectionObserver(([e], io) => { if (e.isIntersecting) { run(); io.disconnect(); } }, { threshold: 0.4 }).observe(demo);
+      btn?.addEventListener('click', run);
+    }
+    if (kind === 'tokens') {
+      const list: { text: string; tokens: string[]; label: string }[] = JSON.parse(demo.dataset.comments || '[]');
+      let i = 0;
+      btn?.addEventListener('click', () => {
+        i = (i + 1) % list.length;
+        demo.querySelector('.sample')!.textContent = list[i].text;
+        const box = demo.querySelector('.tokens')!;
+        box.replaceChildren(...list[i].tokens.map((t) => { const s = document.createElement('span'); s.className = 'chip'; s.textContent = t; return s; }));
+        demo.querySelector('.cap')!.textContent = list[i].label;
+      });
+    }
+    if (kind === 'api') {
+      const out = demo.querySelector('.resp')!;
+      let timer = 0;
+      btn?.addEventListener('click', () => {
+        clearTimeout(timer);
+        out.textContent = '...thinking';
+        timer = window.setTimeout(() => { out.textContent = '200 OK\nanswer + 3 sources from the knowledge base'; btn.textContent = 'Send again'; }, 900);
+      });
+    }
+  });
+</script>

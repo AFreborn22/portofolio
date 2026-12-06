@@ -1,0 +1,42 @@
+---
+import site from '../data/site.json';
+const year = new Date().getFullYear();
+---
+<section class="cta glass" data-reveal>
+  <div class="inner">
+    <h2>Have a dataset in mind? Let's build something useful from it.</h2>
+    <div class="actions">
+      <a class="btn btn-solid" href={`mailto:${site.email}`}>Email me</a>
+      <a class="btn btn-line" href={site.cv} download>Download CV</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact" class="foot glass" data-reveal data-reveal-last>
+  <div>
+    <p class="name">{site.name.toUpperCase()}</p>
+    <p class="tag chip">{site.tagline}</p>
+    <p class="copy">&copy; {year} {site.fullName}. Slow but sure.</p>
+  </div>
+  <ul>
+    <li><span class="chip ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg></span><a href={`mailto:${site.email}`}>{site.email}</a></li>
+    <li><span class="chip ic"><span class="mono" style="--src:url(/stack/linkedin-plain.svg)" aria-hidden="true"></span></span><a href={site.linkedin} target="_blank" rel="noopener">{site.linkedin.replace('https://www.', '')}</a></li>
+    <li><span class="chip ic"><span class="mono" style="--src:url(/stack/github-original.svg)" aria-hidden="true"></span></span><a href={site.github} target="_blank" rel="noopener">{site.github.replace('https://', '')}</a></li>
+  </ul>
+</footer>
+
+<style>
+  .cta { border-left: 0; border-right: 0; border-radius: 0; }
+  .inner { max-width: 900px; margin: 0 auto; padding: 88px 24px; text-align: center; }
+  h2 { margin: 0 0 36px; font-weight: 300; font-size: clamp(32px, 4vw, 48px); line-height: 1.12; letter-spacing: -0.02em; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .foot { max-width: 1152px; width: calc(100% - 2 * var(--gutter)); margin: 64px auto 120px; border-radius: 20px; padding: 48px clamp(24px, 4vw, 48px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
+  .name { margin: 0; font-weight: 800; font-size: 22px; letter-spacing: 0.06em; }
+  .tag { display: inline-block; margin: 12px 0 28px; padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 14px; }
+  .copy { margin: 0; font-size: 13px; color: var(--muted); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; font-weight: 500; }
+  li { display: flex; gap: 14px; align-items: center; }
+  li a { color: var(--ink); }
+  .mono { width: 22px; height: 22px; background: var(--cyan); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+  .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex: none; color: var(--cyan); font-size: 22px; }
+</style>

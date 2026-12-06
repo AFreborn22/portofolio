@@ -1,0 +1,117 @@
+---
+import projects from '../data/projects.json';
+const year = (tab: string) => (tab.match(/20\d\d/) || [''])[0];
+---
+<section id="work" class="section" data-reveal>
+  <div class="wrap">
+    <div class="head">
+      <h2>Portfolio</h2>
+      <p>{projects.length} project files, thrown on the desk. Flip through them with the arrows, the dots or your arrow keys.</p>
+    </div>
+
+    <div class="deck" data-deck tabindex="0" aria-roledescription="carousel" aria-label="Projects">
+      {projects.map((p, i) => (
+        <article class="file" data-i={i} style={`--tint:${p.tint}`} aria-label={`${p.title}, ${i + 1} of ${projects.length}`}>
+          <div class="tab"><span class="full">{p.tab}</span><span class="short">{year(p.tab)}</span></div>
+          <div class="body">
+            <div class="col">
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+              <a href={p.href} target="_blank" rel="noopener">Open on GitHub</a>
+            </div>
+            <div class="col visual">
+              {p.kind === 'img' && <img src={p.img} alt={p.alt} loading="lazy" />}
+              {p.kind === 'stats' && (
+                <div class="stats">{p.stats!.map((s) => <div><strong>{s.v}</strong><span>{s.l}</span></div>)}</div>
+              )}
+              {p.kind === 'tags' && <div class="tags">{p.tags!.map((t) => <span class="chip">{t}</span>)}</div>}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="controls">
+      <button class="arrow" type="button" data-prev aria-label="Previous project"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+      <div class="dots">
+        {projects.map((p, i) => <button type="button" class="dotbtn" data-go={i} aria-label={`Show ${p.title}`}></button>)}
+      </div>
+      <span class="count" aria-live="polite">1 / {projects.length}</span>
+      <button class="arrow" type="button" data-next aria-label="Next project"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+      <a class="btn btn-line" href="https://github.com/AFreborn22" target="_blank" rel="noopener">View all projects</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .deck { position: relative; max-width: 880px; height: 540px; margin: 0 auto; outline-offset: 12px; }
+  .file { position: absolute; left: 0; right: 0; bottom: 0; transform: var(--tf); z-index: var(--z); opacity: var(--op, 1); transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s; }
+  .tab { display: inline-block; margin-left: min(var(--tabx, 2%), calc(100% - 260px)); padding: 10px 20px 8px; border-radius: 12px 12px 0 0; font-weight: 700; font-size: 14px; }
+  .tab, .body { background: linear-gradient(135deg, rgba(var(--tint), 0.3), rgba(11, 23, 36, 0.82)); border: 1px solid rgba(var(--tint), 0.55); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28); backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%); }
+  .tab { border-bottom: 0; }
+  .short { display: none; }
+  .file:not(.is-front) .full { display: none; }
+  .file:not(.is-front) .short { display: inline; }
+  .body { height: 420px; border-radius: 16px; padding: 32px 36px; display: flex; flex-wrap: wrap; gap: 32px; overflow: hidden; }
+  .file:not(.is-front) .body > * { visibility: hidden; }
+  .file.is-front { box-shadow: 0 30px 60px rgba(3, 10, 18, 0.5), 0 0 40px rgba(39, 230, 236, 0.18); }
+  .col { flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px; }
+  .col h3 { margin: 0; font-weight: 600; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em; }
+  .col p { margin: 0; max-width: 40ch; }
+  .col a { margin-top: auto; color: var(--ink); font-weight: 700; }
+  .visual { justify-content: center; }
+  .visual img { width: 100%; height: 300px; object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid rgba(234, 247, 249, 0.35); }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+  .stats div { border-top: 1px solid rgba(234, 247, 249, 0.45); padding-top: 10px; }
+  .stats strong { display: block; font-weight: 300; font-size: 52px; line-height: 1; letter-spacing: -0.03em; }
+  .stats span { font-size: 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tags span { padding: 9px 14px; border-radius: 8px; font-weight: 700; font-size: 15px; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; margin-top: 48px; }
+  .dots { display: flex; gap: 8px; align-items: center; min-height: 44px; }
+  .dotbtn { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 5px; background: rgba(234, 247, 249, 0.3); cursor: pointer; transition: width 0.3s, background 0.3s; }
+  .dotbtn.is-on { width: 28px; background: var(--cyan); box-shadow: 0 0 12px rgba(39, 230, 236, 0.8); }
+  .count { font-weight: 600; min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
+  @media (max-width: 760px) {
+    .deck { height: 640px; }
+    .body { height: 540px; padding: 22px; gap: 18px; }
+    .col h3 { font-size: 24px; }
+    .visual img { height: 180px; }
+    .stats strong { font-size: 38px; }
+  }
+</style>
+
+<script>
+  const MESS = ['translate(0px,0px) rotate(-1.5deg)', 'translate(34px,-26px) rotate(3.5deg)', 'translate(-40px,-46px) rotate(-5deg)', 'translate(22px,-64px) rotate(6.5deg)', 'translate(-14px,-80px) rotate(-2.5deg)', 'translate(30px,-96px) rotate(4deg)'];
+  const TABX = [2, 66, 24, 80, 44, 12];
+  const deck = document.querySelector<HTMLElement>('[data-deck]');
+  if (deck) {
+    const files = [...deck.querySelectorAll<HTMLElement>('.file')];
+    const dots = [...document.querySelectorAll<HTMLElement>('[data-go]')];
+    const count = document.querySelector('#work .count');
+    const n = files.length;
+    let idx = 0;
+    const render = () => {
+      files.forEach((f, i) => {
+        const pos = (i - idx + n) % n;
+        f.style.setProperty('--tf', MESS[pos % MESS.length]);
+        f.style.setProperty('--z', String(50 - pos));
+        f.style.setProperty('--op', pos === 0 ? '1' : '0.9');
+        f.style.setProperty('--tabx', `${TABX[pos % TABX.length]}%`);
+        f.classList.toggle('is-front', pos === 0);
+        f.toggleAttribute('inert', pos !== 0);
+      });
+      dots.forEach((d, i) => d.classList.toggle('is-on', i === idx));
+      if (count) count.textContent = `${idx + 1} / ${n}`;
+    };
+    const go = (i: number) => { idx = (i + n) % n; render(); };
+    document.querySelector('[data-prev]')?.addEventListener('click', () => go(idx - 1));
+    document.querySelector('[data-next]')?.addEventListener('click', () => go(idx + 1));
+    dots.forEach((d) => d.addEventListener('click', () => go(Number(d.dataset.go))));
+    deck.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+    });
+    render();
+  }
+</script>
