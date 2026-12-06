@@ -6,20 +6,13 @@ const year = (tab: string) => (tab.match(/20\d\d/) || [''])[0];
   <div class="wrap">
     <div class="head" data-rv>
       <h2>Portfolio</h2>
-      <p>{projects.length} projects, from credit-risk models to AI agents. Pick one below, or swipe through the stack.</p>
+      <p>{projects.length} projects, from credit-risk models to AI agents. Swipe or drag the cards, or use the arrows.</p>
     </div>
 
-    <div class="picker" role="tablist" aria-label="Choose a project" data-rv>
-      {projects.map((p, i) => (
-        <button class="pick" type="button" role="tab" id={`pick-${i}`} aria-controls={`file-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-go={i}>
-          <span>{p.short}</span><small>{year(p.tab)}</small>
-        </button>
-      ))}
-    </div>
 
-    <div class="deck" data-rv data-deck>
+    <div class="deck" data-rv data-deck tabindex="0" aria-roledescription="carousel" aria-label="Projects">
       {projects.map((p, i) => (
-        <article class="file" id={`file-${i}`} role="tabpanel" aria-labelledby={`pick-${i}`} data-i={i} style={`--tint:${p.tint}`}>
+        <article class="file" data-i={i} style={`--tint:${p.tint}`} aria-label={`${p.title}, ${i + 1} of ${projects.length}`}>
           <div class="tab"><span class="full">{p.tab}</span><span class="short">{year(p.tab)}</span></div>
           <div class="body">
             <div class="col">
@@ -43,6 +36,9 @@ const year = (tab: string) => (tab.match(/20\d\d/) || [''])[0];
 
     <div class="controls" data-rv>
       <button class="arrow" type="button" data-prev aria-label="Previous project"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+      <div class="dots">
+        {projects.map((p, i) => <button type="button" class="dotbtn" data-go={i} aria-label={`Show ${p.title}`}></button>)}
+      </div>
       <span class="count" aria-live="polite">1 / {projects.length}</span>
       <button class="arrow" type="button" data-next aria-label="Next project"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
       <a class="btn btn-line all" href="https://github.com/AFreborn22" target="_blank" rel="noopener">View all projects</a>
@@ -51,13 +47,8 @@ const year = (tab: string) => (tab.match(/20\d\d/) || [''])[0];
 </section>
 
 <style>
-  /* Project index: every project visible and one tap away. */
-  .picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 880px; margin: 0 auto 30px; }
-  .pick { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 48px; padding: 8px 14px; border: 1px solid rgba(234, 247, 249, 0.16); border-radius: 10px; background: rgba(19, 40, 58, 0.55); color: var(--muted); font-family: inherit; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left; cursor: pointer; transition: color 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s; }
-  .pick small { font-size: 12px; font-weight: 500; opacity: 0.75; }
-  .pick:hover { color: var(--ink); border-color: rgba(234, 247, 249, 0.35); }
-  .pick[aria-selected='true'] { color: var(--ink); border-color: rgba(39, 230, 236, 0.65); background: rgba(39, 230, 236, 0.12); box-shadow: 0 0 18px rgba(39, 230, 236, 0.18); }
-
+  /* Clip at the screen edge so a card dragged off to the right can't widen the page (phones would zoom out). */
+  #work { overflow-x: clip; overflow-y: visible; }
   /* The stack: the front file lies straight so it reads easily, the rest peek out behind it. */
   .deck { position: relative; max-width: 880px; height: calc(var(--body-h, 420px) + var(--stack-h, 132px)); margin: 0 auto; touch-action: pan-y; user-select: none; }
   .file { position: absolute; left: 0; right: 0; bottom: 0; transform: var(--tf); z-index: var(--z); opacity: var(--op, 1); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s; }
@@ -89,21 +80,26 @@ const year = (tab: string) => (tab.match(/20\d\d/) || [''])[0];
   .tags span { padding: 9px 14px; border-radius: 8px; font-weight: 700; font-size: 15px; }
 
   .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; margin-top: 40px; }
+  .deck:focus-visible { outline: 2px solid var(--cyan); outline-offset: 12px; border-radius: 16px; }
+  .dots { display: flex; gap: 8px; align-items: center; min-height: 44px; }
+  .dotbtn { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 5px; background: rgba(234, 247, 249, 0.3); cursor: pointer; transition: width 0.3s, background 0.3s; }
+  .dotbtn.is-on { width: 28px; background: var(--cyan); box-shadow: 0 0 12px rgba(39, 230, 236, 0.8); }
   .count { font-weight: 600; min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
 
   @media (max-width: 760px) {
-    /* The index becomes one swipeable row that keeps the chosen project in view. */
-    .picker { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 -16px 22px; padding: 2px 16px; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); mask: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); }
-    .picker::-webkit-scrollbar { display: none; }
-    .pick { flex: none; scroll-snap-align: center; }
     .deck { --stack-h: 78px; }
     .tab { padding: 8px 14px 6px; font-size: 13px; margin-left: min(var(--tabx, 2%), calc(100% - 200px)); }
     .body { padding: 22px; gap: 18px; }
     .col h3 { font-size: 24px; }
     .visual img { height: 180px; }
     .stats strong { font-size: 38px; }
-    .controls { display: grid; grid-template-columns: auto 1fr auto; gap: 14px 10px; margin-top: 30px; }
-    .controls .all { grid-column: 1 / -1; justify-self: center; }
+    .controls { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 10px; margin-top: 30px; }
+    .controls [data-prev] { grid-column: 1; grid-row: 1; }
+    .controls .dots { grid-column: 2; grid-row: 1; justify-content: center; gap: 6px; }
+    .controls .count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .controls [data-next] { grid-column: 3; grid-row: 1; }
+    .controls .all { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+    .dotbtn.is-on { width: 22px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .file { transition: none; }
@@ -117,7 +113,7 @@ const year = (tab: string) => (tab.match(/20\d\d/) || [''])[0];
   const deck = document.querySelector<HTMLElement>('[data-deck]');
   if (deck) {
     const files = [...deck.querySelectorAll<HTMLElement>('.file')];
-    const picks = [...document.querySelectorAll<HTMLButtonElement>('#work .pick')];
+    const dots = [...document.querySelectorAll<HTMLButtonElement>('#work [data-go]')];
     const count = document.querySelector('#work .count');
     const small = window.matchMedia('(max-width: 760px)');
     const n = files.length;
@@ -135,31 +131,17 @@ const year = (tab: string) => (tab.match(/20\d\d/) || [''])[0];
         f.classList.toggle('is-front', pos === 0);
         f.toggleAttribute('inert', pos !== 0);
       });
-      picks.forEach((p, i) => {
-        const on = i === idx;
-        p.setAttribute('aria-selected', String(on));
-        p.tabIndex = on ? 0 : -1;
-      });
-      // Keep the chosen project visible in the phone's scrolling index, without moving the page.
-      const row = picks[idx]?.parentElement;
-      if (row && row.scrollWidth > row.clientWidth) {
-        const p = picks[idx];
-        row.scrollTo({ left: p.offsetLeft - (row.clientWidth - p.offsetWidth) / 2, behavior: 'smooth' });
-      }
+      dots.forEach((d, i) => d.classList.toggle('is-on', i === idx));
       if (count) count.textContent = `${idx + 1} / ${n}`;
     };
     const go = (i: number) => { idx = (i + n) % n; render(); };
 
     document.querySelector('#work [data-prev]')?.addEventListener('click', () => go(idx - 1));
     document.querySelector('#work [data-next]')?.addEventListener('click', () => go(idx + 1));
-    picks.forEach((p) => p.addEventListener('click', () => go(Number(p.dataset.go))));
-    // Arrow keys move between projects in the index, like any tab list.
-    picks[0]?.parentElement?.addEventListener('keydown', (e) => {
-      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!step) return;
-      e.preventDefault();
-      go(idx + step);
-      picks[idx].focus();
+    dots.forEach((d) => d.addEventListener('click', () => go(Number(d.dataset.go))));
+    deck.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
     });
     small.addEventListener('change', render);
     render();

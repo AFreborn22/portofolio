@@ -19,6 +19,7 @@
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { scroll-padding-top: 24px; }
+html { overflow-x: clip; }
 body {
   margin: 0;
   background: var(--bg);
