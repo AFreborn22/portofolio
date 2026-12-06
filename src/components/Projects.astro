@@ -6,21 +6,31 @@ const year = (tab: string) => (tab.match(/20\d\d/) || [''])[0];
   <div class="wrap">
     <div class="head" data-rv>
       <h2>Portfolio</h2>
-      <p>{projects.length} project files, thrown on the desk. Flip through them with the arrows, the dots or your arrow keys.</p>
+      <p>{projects.length} projects, from credit-risk models to AI agents. Pick one below, or swipe through the stack.</p>
     </div>
 
-    <div class="deck" data-rv data-deck tabindex="0" aria-roledescription="carousel" aria-label="Projects">
+    <div class="picker" role="tablist" aria-label="Choose a project" data-rv>
       {projects.map((p, i) => (
-        <article class="file" data-i={i} style={`--tint:${p.tint}`} aria-label={`${p.title}, ${i + 1} of ${projects.length}`}>
+        <button class="pick" type="button" role="tab" id={`pick-${i}`} aria-controls={`file-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-go={i}>
+          <span>{p.short}</span><small>{year(p.tab)}</small>
+        </button>
+      ))}
+    </div>
+
+    <div class="deck" data-rv data-deck>
+      {projects.map((p, i) => (
+        <article class="file" id={`file-${i}`} role="tabpanel" aria-labelledby={`pick-${i}`} data-i={i} style={`--tint:${p.tint}`}>
           <div class="tab"><span class="full">{p.tab}</span><span class="short">{year(p.tab)}</span></div>
           <div class="body">
             <div class="col">
               <h3>{p.title}</h3>
               <p>{p.text}</p>
-              <a href={p.href} target="_blank" rel="noopener">Open on GitHub</a>
+              <a class="btn btn-line btn-sm code" href={p.href} target="_blank" rel="noopener">
+                <span class="gh" aria-hidden="true"></span>View code on GitHub
+              </a>
             </div>
             <div class="col visual">
-              {p.kind === 'img' && <img src={p.img} alt={p.alt} loading="lazy" />}
+              {p.kind === 'img' && <img src={p.img} alt={p.alt} loading="lazy" draggable="false" />}
               {p.kind === 'stats' && (
                 <div class="stats">{p.stats!.map((s) => <div><strong>{s.v}</strong><span>{s.l}</span></div>)}</div>
               )}
@@ -33,93 +43,155 @@ const year = (tab: string) => (tab.match(/20\d\d/) || [''])[0];
 
     <div class="controls" data-rv>
       <button class="arrow" type="button" data-prev aria-label="Previous project"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
-      <div class="dots">
-        {projects.map((p, i) => <button type="button" class="dotbtn" data-go={i} aria-label={`Show ${p.title}`}></button>)}
-      </div>
       <span class="count" aria-live="polite">1 / {projects.length}</span>
       <button class="arrow" type="button" data-next aria-label="Next project"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
-      <a class="btn btn-line" href="https://github.com/AFreborn22" target="_blank" rel="noopener">View all projects</a>
+      <a class="btn btn-line all" href="https://github.com/AFreborn22" target="_blank" rel="noopener">View all projects</a>
     </div>
   </div>
 </section>
 
 <style>
-  .deck { position: relative; max-width: 880px; height: calc(var(--body-h, 420px) + 120px); margin: 0 auto; outline-offset: 12px; }
-  .file { position: absolute; left: 0; right: 0; bottom: 0; transform: var(--tf); z-index: var(--z); opacity: var(--op, 1); transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s; }
-  .tab { display: inline-block; margin-left: min(var(--tabx, 2%), calc(100% - 260px)); padding: 10px 20px 8px; border-radius: 12px 12px 0 0; font-weight: 700; font-size: 14px; }
-  .tab, .body { background: linear-gradient(135deg, rgba(var(--tint), 0.3), rgba(11, 23, 36, 0.82)); border: 1px solid rgba(var(--tint), 0.55); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28); backdrop-filter: blur(22px) saturate(150%); }
-  .tab { border-bottom: 0; }
+  /* Project index: every project visible and one tap away. */
+  .picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 880px; margin: 0 auto 30px; }
+  .pick { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 48px; padding: 8px 14px; border: 1px solid rgba(234, 247, 249, 0.16); border-radius: 10px; background: rgba(19, 40, 58, 0.55); color: var(--muted); font-family: inherit; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left; cursor: pointer; transition: color 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s; }
+  .pick small { font-size: 12px; font-weight: 500; opacity: 0.75; }
+  .pick:hover { color: var(--ink); border-color: rgba(234, 247, 249, 0.35); }
+  .pick[aria-selected='true'] { color: var(--ink); border-color: rgba(39, 230, 236, 0.65); background: rgba(39, 230, 236, 0.12); box-shadow: 0 0 18px rgba(39, 230, 236, 0.18); }
+
+  /* The stack: the front file lies straight so it reads easily, the rest peek out behind it. */
+  .deck { position: relative; max-width: 880px; height: calc(var(--body-h, 420px) + var(--stack-h, 132px)); margin: 0 auto; touch-action: pan-y; user-select: none; }
+  .file { position: absolute; left: 0; right: 0; bottom: 0; transform: var(--tf); z-index: var(--z); opacity: var(--op, 1); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s; }
+  .file.is-dragging { transition: none; cursor: grabbing; }
+  .file.is-front .body { cursor: grab; }
+  .tab { display: inline-block; margin-left: min(var(--tabx, 2%), calc(100% - 260px)); padding: 10px 20px 8px; border: 1px solid rgba(var(--tint), 0.55); border-bottom: 0; border-radius: 12px 12px 0 0; font-weight: 700; font-size: 14px; }
+  .tab, .body { background: linear-gradient(135deg, rgba(var(--tint), 0.22), rgba(13, 30, 45, 0.96)); }
+  .body { height: var(--body-h, 420px); border: 1px solid rgba(var(--tint), 0.55); border-radius: 16px; padding: 32px 36px; display: flex; flex-wrap: wrap; gap: 32px; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+  /* Only the front file is glass: blurring six stacked layers is what slows phones down. */
+  .file.is-front .tab, .file.is-front .body { background: linear-gradient(135deg, rgba(var(--tint), 0.3), rgba(11, 23, 36, 0.82)); backdrop-filter: blur(22px) saturate(150%); }
+  .file.is-front .body { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 26px 50px rgba(3, 10, 18, 0.5), 0 0 40px rgba(39, 230, 236, 0.16); }
   .short { display: none; }
   .file:not(.is-front) .full { display: none; }
   .file:not(.is-front) .short { display: inline; }
-  .body { height: var(--body-h, 420px); border-radius: 16px; padding: 32px 36px; display: flex; flex-wrap: wrap; gap: 32px; overflow: hidden; }
   .file:not(.is-front) .body > * { visibility: hidden; }
-  .file.is-front { box-shadow: 0 30px 60px rgba(3, 10, 18, 0.5), 0 0 40px rgba(39, 230, 236, 0.18); }
+
   .col { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
   .col h3 { margin: 0; font-weight: 600; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em; }
   .col p { margin: 0; max-width: 40ch; }
-  .col a { margin-top: auto; color: var(--ink); font-weight: 700; }
+  .code { align-self: flex-start; margin-top: auto; gap: 8px; }
+  .gh { width: 16px; height: 16px; background: currentColor; -webkit-mask: url(/stack/github-original.svg) center / contain no-repeat; mask: url(/stack/github-original.svg) center / contain no-repeat; }
   .visual { justify-content: center; }
-  .visual img { width: 100%; height: 300px; object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid rgba(234, 247, 249, 0.35); }
+  .visual img { width: 100%; height: 300px; object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid rgba(234, 247, 249, 0.35); pointer-events: none; }
   .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
   .stats div { border-top: 1px solid rgba(234, 247, 249, 0.45); padding-top: 10px; }
   .stats strong { display: block; font-weight: 300; font-size: 52px; line-height: 1; letter-spacing: -0.03em; }
   .stats span { font-size: 14px; }
   .tags { display: flex; flex-wrap: wrap; gap: 10px; }
   .tags span { padding: 9px 14px; border-radius: 8px; font-weight: 700; font-size: 15px; }
-  .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; margin-top: 48px; }
-  .dots { display: flex; gap: 8px; align-items: center; min-height: 44px; }
-  .dotbtn { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 5px; background: rgba(234, 247, 249, 0.3); cursor: pointer; transition: width 0.3s, background 0.3s; }
-  .dotbtn.is-on { width: 28px; background: var(--cyan); box-shadow: 0 0 12px rgba(39, 230, 236, 0.8); }
+
+  .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; margin-top: 40px; }
   .count { font-weight: 600; min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
+
   @media (max-width: 760px) {
+    /* The index becomes one swipeable row that keeps the chosen project in view. */
+    .picker { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 -16px 22px; padding: 2px 16px; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); mask: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); }
+    .picker::-webkit-scrollbar { display: none; }
+    .pick { flex: none; scroll-snap-align: center; }
+    .deck { --stack-h: 78px; }
+    .tab { padding: 8px 14px 6px; font-size: 13px; margin-left: min(var(--tabx, 2%), calc(100% - 200px)); }
     .body { padding: 22px; gap: 18px; }
     .col h3 { font-size: 24px; }
     .visual img { height: 180px; }
     .stats strong { font-size: 38px; }
-    /* One row: arrows at the ends, dots and count in the middle. The button sits on its own row below. */
-    .controls { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 10px; margin-top: 36px; }
-    .controls [data-prev] { grid-column: 1; grid-row: 1; }
-    .controls .dots { grid-column: 2; grid-row: 1; justify-content: center; gap: 6px; }
-    .controls .count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .controls [data-next] { grid-column: 3; grid-row: 1; }
-    .controls > .btn { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
-    .dotbtn.is-on { width: 22px; }
+    .controls { display: grid; grid-template-columns: auto 1fr auto; gap: 14px 10px; margin-top: 30px; }
+    .controls .all { grid-column: 1 / -1; justify-self: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .file { transition: none; }
   }
 </style>
 
 <script>
-  const MESS = ['translate(0px,0px) rotate(-1.5deg)', 'translate(34px,-26px) rotate(3.5deg)', 'translate(-40px,-46px) rotate(-5deg)', 'translate(22px,-64px) rotate(6.5deg)', 'translate(-14px,-80px) rotate(-2.5deg)', 'translate(30px,-96px) rotate(4deg)'];
+  // Offsets of the files behind the front one: [x, y, degrees]. Phones get half the spread.
+  const MESS = [[0, 0, 0], [26, -22, 2.5], [-30, -40, -3.5], [22, -56, 4.5], [-12, -70, -2], [24, -84, 3]];
   const TABX = [2, 66, 24, 80, 44, 12];
   const deck = document.querySelector<HTMLElement>('[data-deck]');
   if (deck) {
     const files = [...deck.querySelectorAll<HTMLElement>('.file')];
-    const dots = [...document.querySelectorAll<HTMLElement>('[data-go]')];
+    const picks = [...document.querySelectorAll<HTMLButtonElement>('#work .pick')];
     const count = document.querySelector('#work .count');
+    const small = window.matchMedia('(max-width: 760px)');
     const n = files.length;
     let idx = 0;
+
     const render = () => {
+      const k = small.matches ? 0.5 : 1;
       files.forEach((f, i) => {
         const pos = (i - idx + n) % n;
-        f.style.setProperty('--tf', MESS[pos % MESS.length]);
+        const [x, y, r] = MESS[pos % MESS.length];
+        f.style.setProperty('--tf', `translate(${x * k}px, ${y * k}px) rotate(${r * k}deg)`);
         f.style.setProperty('--z', String(50 - pos));
-        f.style.setProperty('--op', pos === 0 ? '1' : '0.9');
+        f.style.setProperty('--op', pos === 0 ? '1' : small.matches && pos > 2 ? '0' : '0.92');
         f.style.setProperty('--tabx', `${TABX[pos % TABX.length]}%`);
         f.classList.toggle('is-front', pos === 0);
         f.toggleAttribute('inert', pos !== 0);
       });
-      dots.forEach((d, i) => d.classList.toggle('is-on', i === idx));
+      picks.forEach((p, i) => {
+        const on = i === idx;
+        p.setAttribute('aria-selected', String(on));
+        p.tabIndex = on ? 0 : -1;
+      });
+      // Keep the chosen project visible in the phone's scrolling index, without moving the page.
+      const row = picks[idx]?.parentElement;
+      if (row && row.scrollWidth > row.clientWidth) {
+        const p = picks[idx];
+        row.scrollTo({ left: p.offsetLeft - (row.clientWidth - p.offsetWidth) / 2, behavior: 'smooth' });
+      }
       if (count) count.textContent = `${idx + 1} / ${n}`;
     };
     const go = (i: number) => { idx = (i + n) % n; render(); };
-    document.querySelector('[data-prev]')?.addEventListener('click', () => go(idx - 1));
-    document.querySelector('[data-next]')?.addEventListener('click', () => go(idx + 1));
-    dots.forEach((d) => d.addEventListener('click', () => go(Number(d.dataset.go))));
-    deck.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+
+    document.querySelector('#work [data-prev]')?.addEventListener('click', () => go(idx - 1));
+    document.querySelector('#work [data-next]')?.addEventListener('click', () => go(idx + 1));
+    picks.forEach((p) => p.addEventListener('click', () => go(Number(p.dataset.go))));
+    // Arrow keys move between projects in the index, like any tab list.
+    picks[0]?.parentElement?.addEventListener('keydown', (e) => {
+      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      go(idx + step);
+      picks[idx].focus();
     });
+    small.addEventListener('change', render);
     render();
+
+    /* Swipe or drag the front file: it follows the finger and tilts; let go past the threshold to change project. */
+    let drag: { id: number; x0: number; t0: number; el: HTMLElement } | null = null;
+    let dx = 0;
+    deck.addEventListener('pointerdown', (e) => {
+      const el = (e.target as HTMLElement).closest<HTMLElement>('.file.is-front');
+      if (!el || (e.target as HTMLElement).closest('a, button') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      drag = { id: e.pointerId, x0: e.clientX, t0: performance.now(), el };
+      dx = 0;
+    });
+    deck.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      dx = e.clientX - drag.x0;
+      if (Math.abs(dx) < 6 && !drag.el.classList.contains('is-dragging')) return;
+      if (!drag.el.classList.contains('is-dragging')) { drag.el.classList.add('is-dragging'); deck.setPointerCapture(e.pointerId); }
+      drag.el.style.transform = `translateX(${dx}px) rotate(${dx / 28}deg)`;
+    });
+    const end = (e: PointerEvent) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const { el, t0 } = drag;
+      drag = null;
+      if (!el.classList.contains('is-dragging')) return;
+      el.classList.remove('is-dragging');
+      el.style.transform = '';
+      const fast = Math.abs(dx) / Math.max(1, performance.now() - t0) > 0.5;
+      if (Math.abs(dx) > Math.min(110, deck.clientWidth * 0.22) || (fast && Math.abs(dx) > 30)) go(idx + (dx < 0 ? 1 : -1));
+    };
+    deck.addEventListener('pointerup', end);
+    deck.addEventListener('pointercancel', end);
 
     /* Every file gets the height of the tallest one, so nothing is cut on any screen. */
     const bodies = files.map((f) => f.querySelector<HTMLElement>('.body')!);
