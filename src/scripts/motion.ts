@@ -1,6 +1,7 @@
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { initCircuits } from './circuits';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -109,3 +110,6 @@ ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (self) => { if (self.prog
 ScrollTrigger.create({ trigger: '.intro', start: 'top top', end: 'bottom 45%', onToggle: (self) => { if (self.isActive) setActive(null); } });
 
 window.addEventListener('load', () => ScrollTrigger.refresh());
+
+/* Neon current along the background grid. */
+initCircuits();
