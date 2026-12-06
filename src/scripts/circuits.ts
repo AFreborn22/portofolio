@@ -6,7 +6,9 @@ const SPEED = 170; // px per second
 
 export function initCircuits() {
   const host = document.querySelector<HTMLElement>('.backdrop');
+  // Desktop only: on phones the moving SVG costs more than it adds.
   if (!host || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(min-width: 1025px) and (pointer: fine)').matches) return;
 
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg');

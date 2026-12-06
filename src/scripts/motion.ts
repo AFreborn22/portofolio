@@ -32,6 +32,8 @@ function measure() {
   blocks.forEach((b) => { b.el.style.transform = ''; b.el.style.filter = ''; });
   blocks.forEach((b) => { const r = b.el.getBoundingClientRect(); b.top = r.top + window.scrollY; b.h = r.height; });
 }
+// Blur is the costly part of the reveal; phones and tablets get fade and slide only.
+const blurOk = window.matchMedia('(min-width: 1025px) and (pointer: fine)').matches;
 function reveal() {
   const vh = window.innerHeight, y = window.scrollY, max = document.documentElement.scrollHeight - vh, zone = vh * 0.35;
   for (const b of blocks) {
@@ -52,7 +54,7 @@ function reveal() {
     s.transform = exit < enter
       ? `translateY(${(-off * 80).toFixed(1)}px) scale(${(1 - off * 0.08).toFixed(3)})`
       : `translateY(${(off * 90).toFixed(1)}px) scale(${(0.94 + ease * 0.06).toFixed(3)})`;
-    s.filter = `blur(${(off * 8).toFixed(1)}px)`;
+    if (blurOk) s.filter = `blur(${(off * 8).toFixed(1)}px)`;
   }
 }
 if (!reduce && blocks.length) {
@@ -107,7 +109,7 @@ links.forEach((l) => {
   });
 });
 ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (self) => { if (self.progress > 0.985) setActive('contact'); } });
-ScrollTrigger.create({ trigger: '.intro', start: 'top top', end: 'bottom 45%', onToggle: (self) => { if (self.isActive) setActive(null); } });
+ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom 45%', onToggle: (self) => { if (self.isActive) setActive(null); } });
 
 window.addEventListener('load', () => ScrollTrigger.refresh());
 

@@ -1,66 +1,30 @@
 ---
 import site from '../data/site.json';
 ---
-<section id="top" class="intro" aria-label="Introduction">
-  <div class="stage">
-    <canvas class="webgl" aria-hidden="true"></canvas>
-    <div class="fallback" aria-hidden="true"></div>
-
-    <div class="rail" aria-hidden="true">
-      <div class="rail-line"><div class="rail-fill"></div></div>
-      <span class="rail-pct">0%</span>
-    </div>
-
-    <div class="phases">
-      <div class="phase is-on" data-phase="0">
-        <p class="l1">Let me introduce myself.</p>
-        <p class="l2">a tech enthusiast who builds</p>
-      </div>
-      <div class="phase" data-phase="1">
-        <p class="l1">Data, AI and the cloud,</p>
-        <p class="l2">turned into real projects</p>
-      </div>
-      <div class="phase phase-card" data-phase="2">
-        <div class="card glass">
-          <p class="hi">Hi there, I'm</p>
-          <h1>{site.name}</h1>
-          <p class="focus chip">Focused on <span class="role" data-roles={JSON.stringify(site.focus)}>{site.focus[0]}</span></p>
-          <p class="intro-text">{site.intro}</p>
-          <div class="actions">
-            <a class="btn btn-solid" href={`mailto:${site.email}`}>Email me</a>
-            <a class="btn btn-line" href={site.cv} download>Download CV</a>
-          </div>
-        </div>
-        <div class="photo glass">
-          <img src="/img/photo-holo.webp" alt={`Portrait of ${site.name}`} width="1252" height="1624" />
-        </div>
+<section id="top" class="hero" aria-label="Introduction">
+  <div class="hero-card">
+    <div class="card glass">
+      <p class="hi">Hi there, I'm</p>
+      <h1>{site.name}</h1>
+      <p class="focus chip">Focused on <span class="role" data-roles={JSON.stringify(site.focus)}>{site.focus[0]}</span></p>
+      <p class="intro-text">{site.intro}</p>
+      <div class="actions">
+        <a class="btn btn-solid" href={`mailto:${site.email}`}>Email me</a>
+        <a class="btn btn-line" href={site.cv} download>Download CV</a>
       </div>
     </div>
-
-    <div class="hint" aria-hidden="true">Scroll to explore<span><i></i></span></div>
+    <div class="photo glass">
+      <img src="/img/photo-holo.webp" alt={`Portrait of ${site.name}`} width="1252" height="1624" fetchpriority="high" />
+    </div>
   </div>
 </section>
 
 <style>
-  .intro { position: relative; height: 320vh; }
-  .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-  .webgl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .fallback { position: absolute; inset: 0; display: none; background: radial-gradient(60% 50% at 50% 50%, rgba(39, 230, 236, 0.25), transparent 70%), radial-gradient(40% 40% at 80% 20%, rgba(111, 113, 161, 0.35), transparent 70%); }
-  :global(.no-webgl) .fallback { display: block; }
+  /* Opens straight on the name card: no 3D intro, so phones load and scroll smoothly. */
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 104px clamp(20px, 6vw, 96px) 120px; }
+  .hero-card { width: 100%; max-width: 1100px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px; animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 
-  .rail { position: absolute; left: clamp(14px, 3vw, 40px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 3; }
-  .rail-line { position: relative; width: 2px; height: 180px; border-radius: 2px; background: rgba(234, 247, 249, 0.15); }
-  .rail-fill { position: absolute; left: 0; top: 0; width: 100%; height: 0; border-radius: 2px; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
-  .rail-pct { font-size: 13px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
-
-  .phases { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 clamp(48px, 7vw, 110px); z-index: 2; }
-  .phase { grid-area: 1 / 1; text-align: center; opacity: 0; transform: translateY(60px) scale(1.04); pointer-events: none; transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .phase.is-past { transform: translateY(-60px) scale(0.96); }
-  .phase.is-on { opacity: 1; transform: none; pointer-events: auto; }
-  .l1 { margin: 0; font-weight: 300; font-size: clamp(42px, 6.2vw, 88px); line-height: 1; letter-spacing: -0.03em; }
-  .l2 { margin: 6px 0 0; font-family: var(--serif); font-style: italic; font-size: clamp(46px, 6.8vw, 96px); line-height: 1; color: var(--accent-text); }
-
-  .phase-card { width: 100%; max-width: 1100px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px; text-align: left; }
   .card { flex: 1 1 440px; border-radius: 20px; padding: clamp(24px, 4vw, 44px); }
   .hi { margin: 0; font-family: var(--serif); font-style: italic; font-size: 30px; color: var(--accent-text); }
   h1 { margin: 4px 0 18px; font-weight: 300; font-size: clamp(46px, 6vw, 80px); line-height: 1; letter-spacing: -0.03em; }
@@ -71,38 +35,39 @@ import site from '../data/site.json';
   .photo { flex: 0 1 340px; height: min(440px, 52vh); margin: 0 auto; border-radius: 20px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
   .photo img { height: 94%; width: auto; object-fit: contain; }
 
-  .hint { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); z-index: 2; transition: opacity 0.3s; }
-  .hint span { width: 1px; height: 40px; background: rgba(234, 247, 249, 0.2); }
-  .hint i { display: block; width: 1px; height: 100%; background: var(--cyan); transform-origin: top; animation: hint 1.8s ease-in-out infinite; }
-  @keyframes hint { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
-
-  /* Tablet and phone: photo on top, card below, both sized to fit one screen between the top bar and the dock. */
+  /* Tablet and phone: photo on top, card below, both the same width. */
   @media (max-width: 1024px) {
-    .phases { padding: 72px 20px 96px 48px; }
-    .phase-card { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 14px; max-width: 600px; }
-    .photo { order: -1; flex: none; width: 100%; height: clamp(110px, 26svh, 320px); margin: 0; }
+    .hero { padding: 88px 20px 112px; }
+    .hero-card { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 14px; max-width: 600px; }
+    .photo { order: -1; flex: none; width: 100%; height: clamp(160px, 30svh, 340px); margin: 0; }
     .card { flex: none; width: 100%; }
   }
   @media (max-width: 760px) {
-    .intro { height: 260vh; }
-    .phases { padding: 64px 16px 88px 40px; }
-    .phase-card { gap: 10px; }
-    .photo { height: clamp(96px, 22svh, 200px); border-radius: 16px; }
+    .hero { padding: 76px 16px 104px; }
+    .hero-card { gap: 10px; }
+    .photo { height: clamp(150px, 28svh, 240px); border-radius: 16px; }
     .card { padding: 18px 20px; border-radius: 16px; }
     .hi { font-size: 22px; }
     h1 { margin: 2px 0 12px; font-size: clamp(34px, 10vw, 48px); }
     .focus { min-width: 0; margin-bottom: 12px; padding: 6px 12px; font-size: 14px; }
     .intro-text { margin-bottom: 16px; font-size: 15px; line-height: 1.5; }
-    .actions { gap: 10px; }
-    .actions { flex-wrap: nowrap; }
+    .actions { flex-wrap: nowrap; gap: 10px; }
     .actions .btn { flex: 1 1 auto; min-height: 44px; padding: 0 12px; white-space: nowrap; }
   }
-  @media (max-width: 760px) and (max-height: 680px) {
-    .photo { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-card { animation: none; }
   }
 </style>
 
 <script>
-  // Three.js is large: load it after the page is interactive.
-  import('../scripts/hero').then((m) => m.initHero());
+  // The focus chip cycles through the fields in site.json.
+  const el = document.querySelector<HTMLElement>('.hero .role');
+  if (el && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const roles: string[] = JSON.parse(el.dataset.roles || '[]');
+    let i = 0;
+    setInterval(() => {
+      el.style.opacity = '0';
+      setTimeout(() => { i = (i + 1) % roles.length; el.textContent = roles[i]; el.style.opacity = '1'; }, 260);
+    }, 2400);
+  }
 </script>
