@@ -15,7 +15,7 @@ import timeline from '../data/timeline.json';
       {timeline.map((t, i) => (
         <li data-rv class:list={['row', i % 2 === 0 ? 'right' : 'left']}>
           <span class="dot" aria-hidden="true"></span>
-          <div class="item glass lift">
+          <div class="item glass hud lift">
             <p class="when">{t.when}</p>
             <h3>{t.org}</h3>
             <p class="role">{t.role}</p>
@@ -33,7 +33,7 @@ import timeline from '../data/timeline.json';
   ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
   .row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); align-items: start; }
   .dot { grid-column: 2; grid-row: 1; justify-self: center; width: 16px; height: 16px; margin-top: 22px; border-radius: 50%; background: var(--bg); border: 2px solid var(--cyan); box-shadow: 0 0 14px rgba(39, 230, 236, 0.8); }
-  .item { grid-row: 1; border-radius: 16px; padding: 20px 24px; max-width: 460px; width: 100%; }
+  .item { grid-row: 1; padding: 20px 24px; max-width: 460px; width: 100%; }
   .right .item { grid-column: 3; justify-self: start; }
   .left .item { grid-column: 1; justify-self: end; text-align: right; }
   .when { margin: 0; font-size: 14px; font-weight: 700; color: var(--cyan); }

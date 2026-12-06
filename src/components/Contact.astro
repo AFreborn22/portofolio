@@ -2,7 +2,7 @@
 import site from '../data/site.json';
 const year = new Date().getFullYear();
 ---
-<section class="cta" data-rv>
+<section class="cta hud" data-rv>
   <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
   <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
   <span class="port" aria-hidden="true"></span>
@@ -16,7 +16,7 @@ const year = new Date().getFullYear();
   </div>
 </section>
 
-<footer id="contact" class="foot glass" data-rv>
+<footer id="contact" class="foot glass hud" data-rv>
   <div>
     <p class="name">{site.name.toUpperCase()}</p>
     <p class="tag chip">{site.tagline}</p>
@@ -32,8 +32,7 @@ const year = new Date().getFullYear();
 <style>
   /* Floating HUD panel: glass, a frame that glows in the middle and fades out, cyan brackets on the corners,
      and a port at the top where the page's centre line plugs in. */
-  .cta { position: relative; max-width: 1152px; width: calc(100% - 2 * var(--gutter)); margin: 120px auto 0; border-radius: 6px; background: radial-gradient(120% 140% at 50% 0%, rgba(39, 230, 236, 0.12), transparent 60%), linear-gradient(180deg, rgba(19, 40, 58, 0.72), rgba(11, 23, 36, 0.78)); backdrop-filter: blur(18px) saturate(140%); }
-  .cta::before { content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit; background: linear-gradient(90deg, rgba(39, 230, 236, 0.04), rgba(39, 230, 236, 0.55) 50%, rgba(39, 230, 236, 0.04)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+  .cta { position: relative; max-width: 1152px; width: calc(100% - 2 * var(--gutter)); margin: 120px auto 0; background: radial-gradient(120% 140% at 50% 0%, rgba(39, 230, 236, 0.12), transparent 60%), linear-gradient(180deg, rgba(19, 40, 58, 0.72), rgba(11, 23, 36, 0.78)); backdrop-filter: blur(18px) saturate(140%); }
   .cta::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: repeating-linear-gradient(0deg, rgba(234, 247, 249, 0.025) 0 1px, transparent 1px 4px); pointer-events: none; }
   .corner { position: absolute; width: 26px; height: 26px; border: 2px solid var(--cyan); filter: drop-shadow(0 0 6px rgba(39, 230, 236, 0.7)); pointer-events: none; }
   .tl { top: -7px; left: -7px; border-right: 0; border-bottom: 0; }
@@ -54,7 +53,7 @@ const year = new Date().getFullYear();
     .corner { width: 20px; height: 20px; }
   }
   @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
-  .foot { max-width: 1152px; width: calc(100% - 2 * var(--gutter)); margin: 64px auto 120px; border-radius: 20px; padding: 48px clamp(24px, 4vw, 48px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
+  .foot { max-width: 1152px; width: calc(100% - 2 * var(--gutter)); margin: 64px auto 120px; padding: 48px clamp(24px, 4vw, 48px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
   .name { margin: 0; font-weight: 800; font-size: 22px; letter-spacing: 0.06em; }
   .tag { display: inline-block; margin: 12px 0 28px; padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 14px; }
   .copy { margin: 0; font-size: 13px; color: var(--muted); }

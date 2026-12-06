@@ -17,7 +17,7 @@ const bars = [
       <p>Three kinds of work I take from data to something people can use. Try each one.</p>
     </div>
     <div class="grid" data-rv>
-      <article class="svc glass lift">
+      <article class="svc glass hud lift">
         <div class="demo" data-demo="bars">
           {bars.map((b) => (
             <div class="bar-row">
@@ -33,7 +33,7 @@ const bars = [
         <p>Classification and forecasting on messy business data, judged on the metric that matters: AUC, KS, R².</p>
       </article>
 
-      <article class="svc glass lift">
+      <article class="svc glass hud lift">
         <div class="demo" data-demo="tokens" data-comments={JSON.stringify(comments)}>
           <span class="sample">{comments[0].text}</span>
           <div class="tokens">{comments[0].tokens.map((t) => <span class="chip">{t}</span>)}</div>
@@ -44,7 +44,7 @@ const bars = [
         <p>Indonesian NLP with Sastrawi and BERT, face recognition with FaceNet, and LangChain agents grounded in your own documents.</p>
       </article>
 
-      <article class="svc glass lift">
+      <article class="svc glass hud lift">
         <div class="demo" data-demo="api">
           <code>{'POST /chat\n{"message": "Healthy menu for the second trimester?"}'}</code>
           <code class="resp" aria-live="polite"></code>
@@ -59,10 +59,10 @@ const bars = [
 
 <style>
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-  .svc { border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .svc { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
   .svc h3 { margin: 6px 0 0; font-weight: 600; font-size: 21px; }
   .svc > p { margin: 0; color: var(--muted); }
-  .demo { height: 200px; border-radius: 12px; padding: 16px; background: rgba(11, 23, 36, 0.5); border: 1px solid rgba(234, 247, 249, 0.12); display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+  .demo { height: 200px; border-radius: 8px; padding: 16px; background: rgba(11, 23, 36, 0.5); border: 1px solid rgba(234, 247, 249, 0.12); display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
   .demo .btn { margin-top: auto; align-self: flex-start; }
   .bar-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) 40px; gap: 10px; align-items: center; font-size: 13px; font-weight: 700; }
   .track { position: relative; height: 10px; border-radius: 5px; background: rgba(234, 247, 249, 0.1); }
