@@ -27,7 +27,6 @@ const bars = [
             </div>
           ))}
           <span class="cap">Purple line: common threshold</span>
-          <button type="button" class="btn btn-line btn-sm">Run evaluation again</button>
         </div>
         <h3>Predictive models</h3>
         <p>Classification and forecasting on messy business data, judged on the metric that matters: AUC, KS, R².</p>
@@ -86,9 +85,8 @@ const bars = [
     const btn = demo.querySelector('button');
     const kind = demo.dataset.demo;
     if (kind === 'bars') {
-      const run = () => { demo.classList.remove('is-run'); requestAnimationFrame(() => setTimeout(() => demo.classList.add('is-run'), 60)); };
-      new IntersectionObserver(([e], io) => { if (e.isIntersecting) { run(); io.disconnect(); } }, { threshold: 0.4 }).observe(demo);
-      btn?.addEventListener('click', run);
+      // Bars fill once, the first time the card comes into view.
+      new IntersectionObserver(([e], io) => { if (e.isIntersecting) { demo.classList.add('is-run'); io.disconnect(); } }, { threshold: 0.4 }).observe(demo);
     }
     if (kind === 'tokens') {
       const list: { text: string; tokens: string[]; label: string }[] = JSON.parse(demo.dataset.comments || '[]');
