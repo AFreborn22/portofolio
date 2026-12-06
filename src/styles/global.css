@@ -43,8 +43,9 @@ a:hover { color: var(--ink); }
 .head h2 { margin: 0; font-weight: 300; font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -0.03em; }
 .head p { margin: 0; max-width: 42ch; color: var(--muted); }
 /* A small HUD bracket marks the start of every section */
-.head::before { content: ''; position: absolute; left: -18px; top: -18px; width: 16px; height: 16px; border-left: 2px solid var(--cyan); border-top: 2px solid var(--cyan); filter: drop-shadow(0 0 5px rgba(39, 230, 236, 0.7)); }
-@media (max-width: 760px) { .head::before { left: -12px; top: -14px; width: 12px; height: 12px; } }
+.head h2 { position: relative; }
+.head h2::before { content: ''; position: absolute; left: -18px; top: -14px; width: 16px; height: 16px; border-left: 2px solid var(--cyan); border-top: 2px solid var(--cyan); filter: drop-shadow(0 0 5px rgba(39, 230, 236, 0.7)); }
+@media (max-width: 760px) { .head h2::before { left: -12px; top: -10px; width: 12px; height: 12px; } }
 
 /* HUD frame: every panel shares one radius and an edge that glows in the middle and fades to the corners */
 .hud { position: relative; border-radius: var(--r); }

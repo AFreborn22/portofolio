@@ -15,5 +15,27 @@
     "design systems"
   ],
   "intro": "I run enterprise cloud by day and build data and AI projects the rest of the time, from credit-risk models to an AI nutrition agent.",
-  "about": "I graduated with a Bachelor of Informatics from Universitas Amikom Yogyakarta, GPA 3.76. Since then I have worked across machine learning, data and enterprise cloud."
+  "about": [
+    "I'm Akmal, a data and AI builder from Yogyakarta. I like the part between a working notebook and something people actually use.",
+    "I studied Informatics at Universitas Amikom Yogyakarta, wrote my thesis on spotting TikTok buzzers with machine learning, and went through Bangkit Academy's machine learning path. Today I keep Microsoft 365 and Azure running for enterprise clients at Telkomsigma, and spend the rest of my time building models, APIs and the screens on top of them.",
+    "Slow but sure is how I work: start from the messy data, pick the metric that matters, test it, measure it, then ship it."
+  ],
+  "facts": [
+    {
+      "label": "Based in",
+      "value": "Yogyakarta, Indonesia"
+    },
+    {
+      "label": "Studied",
+      "value": "Informatics, GPA 3.76"
+    },
+    {
+      "label": "Certified",
+      "value": "BNSP Associate Data Scientist"
+    },
+    {
+      "label": "Learning now",
+      "value": "AI agents and design systems"
+    }
+  ]
 }

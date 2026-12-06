@@ -1,11 +1,49 @@
 ---
 import site from '../data/site.json';
+const [lead, ...rest] = site.about;
 ---
 <section id="about" class="section">
   <div class="wrap">
-    <div class="head" data-rv>
+    <div class="head stack" data-rv>
       <h2>About me</h2>
-      <p>{site.about}</p>
+    </div>
+
+    <div class="about" data-rv>
+      <div class="story">
+        <p class="lead">{lead}</p>
+        {rest.map((p) => <p>{p}</p>)}
+      </div>
+      <dl class="facts">
+        {site.facts.map((f) => (
+          <div class="fact glass hud">
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </div>
 </section>
+
+<style>
+  /* Title on its own line, the story and facts underneath. */
+  .head.stack { margin-bottom: 36px; }
+  .about { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .story p { margin: 0 0 18px; max-width: 60ch; color: var(--muted); font-size: 17px; line-height: 1.7; }
+  .story p:last-child { margin-bottom: 0; }
+  .story .lead { color: var(--ink); font-size: clamp(22px, 2.2vw, 28px); font-weight: 300; line-height: 1.35; letter-spacing: -0.01em; max-width: 34ch; }
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; }
+  .fact { padding: 18px 20px; }
+  dt { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--cyan); }
+  dd { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.35; }
+  @media (max-width: 900px) {
+    .about { grid-template-columns: 1fr; gap: 28px; }
+  }
+  @media (max-width: 760px) {
+    .head.stack { margin-bottom: 24px; }
+    .story p { font-size: 15px; }
+    .facts { gap: 10px; }
+    .fact { padding: 14px 16px; }
+    dd { font-size: 15px; }
+  }
+</style>
