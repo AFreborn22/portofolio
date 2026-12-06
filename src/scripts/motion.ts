@@ -100,16 +100,22 @@ const setActive = (id: string | null) => links.forEach((l) => {
   l.classList.toggle('is-active', on);
   if (on) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current');
 });
-links.forEach((l) => {
-  const section = document.getElementById(l.dataset.spy!);
-  if (!section) return;
-  ScrollTrigger.create({
-    trigger: section, start: 'top 45%', end: 'bottom 45%',
-    onToggle: (self) => { if (self.isActive) setActive(section.id); },
-  });
-});
-ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (self) => { if (self.progress > 0.985) setActive('contact'); } });
-ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom 45%', onToggle: (self) => { if (self.isActive) setActive(null); } });
+/* The active item is the last section whose top has passed 45% of the screen.
+   Sections without a nav item (What I do) keep the one before them lit; the hero lights none;
+   the very bottom of the page lights Contact. Works the same scrolling up or down. */
+const spied = links.map((l) => document.getElementById(l.dataset.spy!)).filter((s): s is HTMLElement => !!s);
+let current: string | null | undefined;
+const spy = () => {
+  const line = window.innerHeight * 0.45;
+  let id: string | null = null;
+  for (const s of spied) if (s.getBoundingClientRect().top <= line) id = s.id;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  if (max > 0 && window.scrollY >= max - 4) id = 'contact';
+  if (id !== current) { current = id; setActive(id); }
+};
+spy();
+window.addEventListener('scroll', spy, { passive: true });
+window.addEventListener('resize', spy);
 
 window.addEventListener('load', () => ScrollTrigger.refresh());
 
