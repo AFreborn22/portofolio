@@ -1,8 +1,48 @@
 [
-  { "code": "ML", "title": "Machine learning", "tools": ["Scikit-Learn", "TensorFlow", "PyTorch", "SMOTE"] },
-  { "code": "NLP", "title": "NLP and vision", "tools": ["BERT", "LDA", "Sastrawi", "MTCNN", "FaceNet"] },
-  { "code": "GenAI", "title": "Generative AI", "tools": ["LangChain", "Gemini", "RAG with Chroma", "Hugging Face"] },
-  { "code": "DB", "title": "Data and databases", "tools": ["SQL", "PostgreSQL", "MySQL", "Pandas", "GeoPandas"] },
-  { "code": "OPS", "title": "MLOps and backend", "tools": ["Docker", "GCP Cloud Run", "FastAPI", "Express", "CI/CD"] },
-  { "code": "M365", "title": "Enterprise systems", "tools": ["Entra ID", "Exchange Online", "SharePoint", "Power Platform"] }
+  {
+    "code": "ML",
+    "title": "Predictive models",
+    "tools": [
+      "Python",
+      "Pandas",
+      "SQL",
+      "Scikit-Learn",
+      "TensorFlow",
+      "PyTorch",
+      "PostgreSQL",
+      "MySQL",
+      "GeoPandas"
+    ]
+  },
+  {
+    "code": "GenAI",
+    "title": "Language and GenAI",
+    "tools": [
+      "BERT",
+      "LDA",
+      "Sastrawi",
+      "MTCNN",
+      "FaceNet",
+      "LangChain",
+      "Gemini",
+      "RAG with Chroma",
+      "Hugging Face"
+    ]
+  },
+  {
+    "code": "OPS",
+    "title": "Production and cloud",
+    "tools": [
+      "FastAPI",
+      "Express",
+      "Docker",
+      "GCP Cloud Run",
+      "CI/CD",
+      "Azure",
+      "Entra ID",
+      "Exchange Online",
+      "SharePoint",
+      "Power Platform"
+    ]
+  }
 ]
