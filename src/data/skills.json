@@ -1,7 +1,12 @@
 [
   {
-    "title": "Machine learning",
+    "title": "Data and AI",
     "tools": [
+      {
+        "name": "Python",
+        "icon": "/stack/python-plain.svg",
+        "note": "Main language for data, ML and APIs"
+      },
       {
         "name": "Pandas",
         "icon": "/stack/pandas-plain.svg",
@@ -57,11 +62,6 @@
   {
     "title": "Backend",
     "tools": [
-      {
-        "name": "Python",
-        "icon": "/stack/python-plain.svg",
-        "note": "Main language for data and APIs"
-      },
       {
         "name": "FastAPI",
         "icon": "/stack/fastapi-plain.svg",
