@@ -1,62 +1,106 @@
 ---
 import skills from '../data/skills.json';
-import stack from '../data/stack.json';
 ---
 <section id="skills" class="section">
   <div class="wrap">
     <div class="head" data-rv>
       <h2>Skills</h2>
-      <p>Tools I have used in shipped projects, grouped the same way as What I do.</p>
+      <p>Tools I have used in real projects and at work. Tap a logo to see what it is.</p>
     </div>
 
-    <div class="slider" data-rv>
-      <div class="cards">
-        {skills.map((s) => (
-          <article class="glass hud lift">
-            <span class="code chip">{s.code}</span>
-            <h3>{s.title}</h3>
-            <ul class="tools">{s.tools.map((t) => <li>{t}</li>)}</ul>
-          </article>
-        ))}
-      </div>
-    </div>
-
-    <div class="led glass hud" data-rv role="region" aria-label="Tech stack">
-      <ul class="sr-only">{stack.map((t) => <li>{t.name}</li>)}</ul>
-      <div class="mask" aria-hidden="true">
-        <div class="track">
-          {[...stack, ...stack].map((t) => <span class="logo" style={`--src:url(${t.icon})`} title={t.name}></span>)}
+    <div class="sheet glass hud" data-rv>
+      {skills.map((row) => (
+        <div class="row">
+          <h3>{row.title}</h3>
+          <ul>
+            {row.tools.map((t) => (
+              <li>
+                <button type="button" class="tile" aria-label={t.name} aria-expanded="false" data-name={t.name} data-note={t.note}>
+                  {t.icon
+                    ? <span class="logo" style={`--src:url(${t.icon})`} aria-hidden="true"></span>
+                    : <span class="mono" aria-hidden="true">{t.mono}</span>}
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-      <div class="edge left" aria-hidden="true"></div>
-      <div class="edge right" aria-hidden="true"></div>
+      ))}
+      <div class="pop" role="status" hidden><b></b><span></span></div>
     </div>
   </div>
 </section>
 
 <style>
-  .slider { display: block; }
-  /* Three groups, the same three as What I do */
-  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-  .cards article { padding: 22px; }
-  .tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .tools li { padding: 5px 10px; border: 1px solid rgba(234, 247, 249, 0.14); border-radius: 6px; font-size: 13px; color: var(--muted); }
-  .code { width: 48px; height: 44px; border-radius: 8px; display: grid; place-items: center; color: var(--cyan); font-weight: 800; font-size: 13px; }
-  h3 { margin: 16px 0 8px; font-weight: 600; font-size: 18px; }
-  .cards p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+  .sheet { position: relative; padding: 8px 28px; }
+  .row { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: center; gap: 24px; padding: 22px 0; }
+  .row + .row { border-top: 1px solid var(--line); }
+  h3 { margin: 0; font-size: 18px; font-weight: 600; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 
-  .led { margin-top: 40px; padding: 26px 0; overflow: hidden; }
-  .mask { -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); }
-  .track { display: flex; align-items: center; gap: 52px; width: max-content; animation: run 40s linear infinite; }
-  .led:hover .track { animation-play-state: paused; }
-  @keyframes run { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-  .logo { flex: none; width: 40px; height: 40px; background: var(--muted); opacity: 0.85; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; transition: background 0.2s, opacity 0.2s; }
-  .logo:hover { background: var(--cyan); opacity: 1; }
-  .edge { position: absolute; top: 0; bottom: 0; width: 16%; pointer-events: none; backdrop-filter: blur(6px); }
-  .edge.left { left: 0; -webkit-mask-image: linear-gradient(to right, #000, transparent); mask-image: linear-gradient(to right, #000, transparent); }
-  .edge.right { right: 0; -webkit-mask-image: linear-gradient(to left, #000, transparent); mask-image: linear-gradient(to left, #000, transparent); }
+  .tile {
+    width: 48px; height: 48px; display: grid; place-items: center; padding: 0; cursor: pointer;
+    background: rgba(234, 247, 249, 0.03); border: 1px solid rgba(234, 247, 249, 0.14); border-radius: 10px;
+    color: var(--muted); transition: border-color 0.2s, background 0.2s, color 0.2s;
+  }
+  .logo { width: 26px; height: 26px; background: currentColor; opacity: 0.85; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+  .mono { font-size: 14px; font-weight: 700; letter-spacing: 0.02em; }
+  .tile:hover, .tile[aria-expanded='true'] { color: var(--cyan); border-color: rgba(39, 230, 236, 0.55); background: rgba(39, 230, 236, 0.08); }
+  .tile[aria-expanded='true'] { box-shadow: 0 0 14px rgba(39, 230, 236, 0.35); }
+  .tile:hover .logo, .tile[aria-expanded='true'] .logo { opacity: 1; }
 
-  @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
-  @media (prefers-reduced-motion: reduce) { .track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; padding: 0 16px; } }
+  .pop {
+    position: absolute; z-index: 5; width: 220px; padding: 12px 14px;
+    background: rgba(8, 22, 34, 0.96); border: 1px solid rgba(39, 230, 236, 0.45); border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); pointer-events: none;
+  }
+  .pop::before { content: ''; position: absolute; left: -1px; top: -1px; width: 10px; height: 10px; border-left: 2px solid var(--cyan); border-top: 2px solid var(--cyan); border-top-left-radius: 10px; }
+  .pop b { display: block; font-size: 14px; font-weight: 600; color: #eaf7f9; }
+  .pop span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .sheet { padding: 4px 20px; }
+    .row { grid-template-columns: 1fr; gap: 14px; padding: 20px 0; }
+  }
+  @media (max-width: 420px) { .tile { width: 44px; height: 44px; } .logo { width: 24px; height: 24px; } }
 </style>
 
+<script>
+  const sheet = document.querySelector<HTMLElement>('#skills .sheet');
+  const pop = sheet?.querySelector<HTMLElement>('.pop');
+  if (sheet && pop) {
+    let open: HTMLButtonElement | null = null;
+    const close = () => {
+      if (!open) return;
+      open.setAttribute('aria-expanded', 'false');
+      open = null;
+      pop.hidden = true;
+    };
+    const show = (btn: HTMLButtonElement) => {
+      close();
+      open = btn;
+      btn.setAttribute('aria-expanded', 'true');
+      pop.querySelector('b')!.textContent = btn.dataset.name ?? '';
+      pop.querySelector('span')!.textContent = btn.dataset.note ?? '';
+      pop.hidden = false;
+      const s = sheet.getBoundingClientRect();
+      const b = btn.getBoundingClientRect();
+      const w = pop.offsetWidth;
+      const h = pop.offsetHeight;
+      let left = b.left - s.left + b.width / 2 - w / 2;
+      left = Math.max(8, Math.min(left, s.width - w - 8));
+      let top = b.top - s.top - h - 10;
+      if (b.top - h - 10 < 70) top = b.bottom - s.top + 10; // no room above (dock bar): show below
+      pop.style.left = `${left}px`;
+      pop.style.top = `${top}px`;
+    };
+    sheet.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.tile');
+      if (!btn) return close();
+      e.stopPropagation();
+      btn === open ? close() : show(btn);
+    });
+    document.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    window.addEventListener('resize', close);
+  }
+</script>

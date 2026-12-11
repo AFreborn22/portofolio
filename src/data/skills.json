@@ -1,48 +1,127 @@
 [
   {
-    "code": "ML",
-    "title": "Predictive models",
+    "title": "Machine learning",
     "tools": [
-      "Python",
-      "Pandas",
-      "SQL",
-      "Scikit-Learn",
-      "TensorFlow",
-      "PyTorch",
-      "PostgreSQL",
-      "MySQL",
-      "GeoPandas"
+      {
+        "name": "Pandas",
+        "icon": "/stack/pandas-plain.svg",
+        "note": "Cleaning and shaping tabular data"
+      },
+      {
+        "name": "Scikit-Learn",
+        "icon": "/stack/scikitlearn-plain.svg",
+        "note": "Classic ML models and evaluation"
+      },
+      {
+        "name": "TensorFlow",
+        "icon": "/stack/tensorflow-original.svg",
+        "note": "Deep learning framework"
+      },
+      {
+        "name": "PyTorch",
+        "icon": "/stack/pytorch-original.svg",
+        "note": "Deep learning framework"
+      },
+      {
+        "name": "Apache Spark",
+        "icon": "/stack/spark.svg",
+        "note": "Processing data too big for one machine"
+      },
+      {
+        "name": "NLP",
+        "icon": "/stack/nlp.svg",
+        "note": "Text classification, topic modeling and Indonesian text processing"
+      },
+      {
+        "name": "OpenCV",
+        "icon": "/stack/opencv-plain.svg",
+        "note": "Image processing and face recognition"
+      },
+      {
+        "name": "Hugging Face",
+        "icon": "/stack/huggingface-plain.svg",
+        "note": "Pretrained models and Transformers"
+      },
+      {
+        "name": "LangChain",
+        "icon": "/stack/langchain.svg",
+        "note": "Framework for LLM apps, agents and RAG"
+      },
+      {
+        "name": "Gemini",
+        "icon": "/stack/gemini.svg",
+        "note": "Google's LLM"
+      }
     ]
   },
   {
-    "code": "GenAI",
-    "title": "Language and GenAI",
+    "title": "Backend",
     "tools": [
-      "BERT",
-      "LDA",
-      "Sastrawi",
-      "MTCNN",
-      "FaceNet",
-      "LangChain",
-      "Gemini",
-      "RAG with Chroma",
-      "Hugging Face"
+      {
+        "name": "Python",
+        "icon": "/stack/python-plain.svg",
+        "note": "Main language for data and APIs"
+      },
+      {
+        "name": "FastAPI",
+        "icon": "/stack/fastapi-plain.svg",
+        "note": "Python API framework"
+      },
+      {
+        "name": "Express",
+        "icon": "/stack/express-original.svg",
+        "note": "Node.js API framework"
+      },
+      {
+        "name": "PostgreSQL",
+        "icon": "/stack/postgresql-plain.svg",
+        "note": "Relational database"
+      },
+      {
+        "name": "MySQL",
+        "icon": "/stack/mysql-original.svg",
+        "note": "Relational database"
+      },
+      {
+        "name": "Docker",
+        "icon": "/stack/docker-plain.svg",
+        "note": "Packaging apps into containers"
+      },
+      {
+        "name": "Google Cloud Run",
+        "icon": "/stack/googlecloud-plain.svg",
+        "note": "Running containers on Google Cloud"
+      },
+      {
+        "name": "CI/CD",
+        "icon": "/stack/githubactions.svg",
+        "note": "Automatic build and deploy"
+      }
     ]
   },
   {
-    "code": "OPS",
-    "title": "Production and cloud",
+    "title": "Tools",
     "tools": [
-      "FastAPI",
-      "Express",
-      "Docker",
-      "GCP Cloud Run",
-      "CI/CD",
-      "Azure",
-      "Entra ID",
-      "Exchange Online",
-      "SharePoint",
-      "Power Platform"
+      {
+        "name": "Azure",
+        "icon": "/stack/azure-plain.svg",
+        "note": "Microsoft's cloud platform"
+      },
+      {
+        "name": "Microsoft 365 admin",
+        "icon": "/stack/microsoft.svg",
+        "note": "Running Entra ID, Exchange Online and SharePoint for enterprise clients"
+      },
+      {
+        "name": "Git and GitHub",
+        "icon": "/stack/github-original.svg",
+        "note": "Version control and collaboration"
+      },
+      {
+        "name": "Jupyter",
+        "icon": "/stack/jupyter-plain.svg",
+        "note": "Experiments and data analysis"
+      }
     ]
   }
 ]
