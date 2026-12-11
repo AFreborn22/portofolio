@@ -68,9 +68,19 @@
         "note": "Python API framework"
       },
       {
+        "name": "Flask",
+        "icon": "/stack/flask-original.svg",
+        "note": "Lightweight Python web framework"
+      },
+      {
         "name": "Express",
         "icon": "/stack/express-original.svg",
         "note": "Node.js API framework"
+      },
+      {
+        "name": "REST API",
+        "icon": "/stack/api.svg",
+        "note": "Designing endpoints that apps and models talk through"
       },
       {
         "name": "PostgreSQL",
@@ -81,21 +91,6 @@
         "name": "MySQL",
         "icon": "/stack/mysql-original.svg",
         "note": "Relational database"
-      },
-      {
-        "name": "Docker",
-        "icon": "/stack/docker-plain.svg",
-        "note": "Packaging apps into containers"
-      },
-      {
-        "name": "Google Cloud Run",
-        "icon": "/stack/googlecloud-plain.svg",
-        "note": "Running containers on Google Cloud"
-      },
-      {
-        "name": "CI/CD",
-        "icon": "/stack/githubactions.svg",
-        "note": "Automatic build and deploy"
       }
     ]
   },
@@ -111,6 +106,21 @@
         "name": "Microsoft 365 admin",
         "icon": "/stack/microsoft.svg",
         "note": "Running Entra ID, Exchange Online and SharePoint for enterprise clients"
+      },
+      {
+        "name": "Docker",
+        "icon": "/stack/docker-plain.svg",
+        "note": "Packaging apps into containers"
+      },
+      {
+        "name": "Google Cloud Run",
+        "icon": "/stack/googlecloud-plain.svg",
+        "note": "Running containers on Google Cloud"
+      },
+      {
+        "name": "CI/CD",
+        "icon": "/stack/githubactions.svg",
+        "note": "Automatic build and deploy"
       },
       {
         "name": "Git and GitHub",

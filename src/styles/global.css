@@ -121,7 +121,6 @@ main { position: relative; z-index: 1; }
 .dock a:hover { background: rgba(234, 247, 249, 0.08); }
 .dock a.is-active { color: var(--cyan); background: rgba(39, 230, 236, 0.16); }
 .dock svg { display: none; }
-.dock .dock-cv svg { display: block; color: var(--cyan); }
 
 /* Top bar */
 .topbar { position: absolute; top: 0; left: 0; right: 0; z-index: 20; }
