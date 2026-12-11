@@ -142,3 +142,9 @@ main { position: relative; z-index: 1; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .meteor .fall { display: none; }
 }
+
+/* Nanotech intro (src/scripts/nano.ts) */
+html.nano-on .hero-card, html.nano-done .hero-card { animation: none; }
+html.nano-on .hero-card { opacity: 0; }
+html.nano-done .hero-card { transition: opacity 0.45s ease; }
+.nano-canvas { position: absolute; z-index: 3; pointer-events: none; }

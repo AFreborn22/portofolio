@@ -28,6 +28,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/img/favicon.png" />
     <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <script is:inline>
+      // Arm the nanotech intro before first paint so the hero never flashes. Safety net: show it anyway after 4s.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var h = document.documentElement;
+        h.classList.add('nano-on');
+        setTimeout(function () { if (h.classList.contains('nano-on')) { h.classList.remove('nano-on'); h.classList.add('nano-done'); } }, 4000);
+      }
+    </script>
   </head>
   <body>
     <slot />
